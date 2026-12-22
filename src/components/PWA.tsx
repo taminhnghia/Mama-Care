@@ -1,5 +1,8 @@
-import React, { useEffect, useState } from 'react';
-import { Download, WifiOff, X } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { Download, RefreshCw, WifiOff, X } from 'lucide-react';
+import { registerSW } from 'virtual:pwa-register';
+import { parseJsonSafe } from '../lib/api';
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
@@ -144,5 +147,130 @@ export const OfflineIndicator: React.FC = () => {
       <WifiOff className="w-3.5 h-3.5 text-[#C59C83]" />
       Ngoại tuyến — Đang hiển thị nội dung đã lưu tạm.
     </div>
+  );
+};
+
+/** Subtle floating banner prompting the user to refresh when a new build/version is deployed. */
+export const UpdatePrompt: React.FC = () => {
+  const [hasUpdate, setHasUpdate] = useState(false);
+  const [dismissed, setDismissed] = useState(false);
+  const [reloading, setReloading] = useState(false);
+  const updateSWRef = useRef<((reloadPage?: boolean) => Promise<void>) | null>(null);
+  const registrationRef = useRef<ServiceWorkerRegistration | null>(null);
+  const lastCheckRef = useRef(0);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+
+    const currentBuild = typeof __APP_BUILD_ID__ !== 'undefined' ? __APP_BUILD_ID__ : '';
+
+    // 1. Register PWA service worker with manual refresh prompt
+    if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+      updateSWRef.current = registerSW({
+        immediate: true,
+        onNeedRefresh() {
+          setDismissed(false);
+          setHasUpdate(true);
+        },
+        onRegisteredSW(_swUrl, r) {
+          registrationRef.current = r ?? null;
+        },
+      });
+    }
+
+    // 2. Check /version.json directly (catches updates even before SW cycles)
+    const checkVersion = async (force = false) => {
+      if (!import.meta.env.PROD || !navigator.onLine) return;
+      const now = Date.now();
+      if (!force && now - lastCheckRef.current < 30_000) return;
+      lastCheckRef.current = now;
+
+      try {
+        registrationRef.current?.update().catch(() => null);
+        const res = await fetch(`/version.json?t=${now}`, { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await parseJsonSafe<{ version?: string }>(res);
+        if (data?.version && currentBuild && data.version !== currentBuild) {
+          setDismissed(false);
+          setHasUpdate(true);
+        }
+      } catch {
+        // Ignore offline / transient network errors
+      }
+    };
+
+    const onCustomCheck = () => {
+      checkVersion(true);
+    };
+    const onVisibility = () => {
+      if (document.visibilityState === 'visible') {
+        checkVersion(false);
+      }
+    };
+
+    window.addEventListener('mc360:check-update', onCustomCheck);
+    document.addEventListener('visibilitychange', onVisibility);
+    const intervalId = window.setInterval(() => checkVersion(false), 3 * 60_000);
+
+    return () => {
+      window.removeEventListener('mc360:check-update', onCustomCheck);
+      document.removeEventListener('visibilitychange', onVisibility);
+      window.clearInterval(intervalId);
+    };
+  }, []);
+
+  const handleReload = async () => {
+    setReloading(true);
+    try {
+      if (updateSWRef.current) {
+        await updateSWRef.current(true);
+        return;
+      }
+    } catch {
+      // Fallback to standard hard reload
+    }
+    window.location.reload();
+  };
+
+  return (
+    <AnimatePresence>
+      {hasUpdate && !dismissed && (
+        <motion.div
+          role="status"
+          aria-live="polite"
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: 18 }}
+          transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+          className="fixed bottom-20 md:bottom-5 right-4 z-50 max-w-xs w-[calc(100vw-2rem)] rounded-lg border border-[#426D58]/40 dark:border-[#8FB5A2]/40 bg-[#FFFCF7] dark:bg-[#1C2420] px-4 py-3 flex items-center gap-3 shadow-sm"
+        >
+          <RefreshCw className={`w-4 h-4 text-[#426D58] dark:text-[#98BBA9] shrink-0 ${reloading ? 'animate-spin' : ''}`} />
+          <div className="flex-1 min-w-0">
+            <p className="text-xs font-semibold text-[#26382E] dark:text-[#F1ECE4]">
+              Đã có phiên bản cập nhật mới
+            </p>
+            <p className="text-[11px] text-[#786F65] dark:text-[#B9B2A8]">
+              Tải lại để dùng bản mới nhất.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={handleReload}
+            disabled={reloading}
+            className="px-3 py-1.5 rounded-md bg-[#426D58] text-[#FFFCF7] text-xs font-medium hover:bg-[#355947] transition-colors whitespace-nowrap shrink-0 disabled:opacity-60"
+          >
+            {reloading ? 'Đang tải...' : 'Tải lại'}
+          </button>
+          <button
+            type="button"
+            onClick={() => setDismissed(true)}
+            aria-label="Đóng thông báo cập nhật"
+            className="p-1 text-[#786F65] hover:text-[#26382E] dark:hover:text-[#F1ECE4] shrink-0"
+          >
+            <X className="w-3.5 h-3.5" />
+          </button>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 };

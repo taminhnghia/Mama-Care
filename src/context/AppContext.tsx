@@ -82,6 +82,7 @@ interface AppContextValue {
   clearCart: () => void;
   cartDrawerOpen: boolean;
   setCartDrawerOpen: (v: boolean) => void;
+  refreshCatalog: (force?: boolean) => Promise<void>;
   wishlist: string[];
   toggleWishlist: (productId: string) => void;
   lastOrder: OrderRecord | null;
@@ -219,27 +220,49 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     }
   }, [wishlist]);
 
-  useEffect(() => {
-    // Load backend bootstrap & catalog safely with static Demo fallback
-    Promise.all([
-      fetch('/api/bootstrap').then((r) => (r.ok ? parseJsonSafe<any>(r) : null)),
-      fetch('/api/products').then((r) => (r.ok ? parseJsonSafe<any>(r) : null)),
-      fetch('/api/articles').then((r) => (r.ok ? parseJsonSafe<any>(r) : null)),
-    ])
-      .then(([boot, prod, art]) => {
-        if (boot) {
-          if (boot.brandSettings) setBrandSettings(boot.brandSettings);
-          if (boot.featureFlags) setFeatureFlags(boot.featureFlags);
-          setAiConfigured(Boolean(boot.aiConfigured));
-          setAdminClaimed(Boolean(boot.adminClaimed));
-        }
-        if (prod?.items?.length) setProducts(prod.items);
-        if (art?.items?.length) setArticles(art.items);
-      })
-      .catch(() => {
-        // Offline / preview fallback keeps bundled demo catalog active
-      });
+  const lastRefreshRef = useRef(0);
+  const refreshCatalog = useCallback(async (force = false) => {
+    const now = Date.now();
+    if (!force && now - lastRefreshRef.current < 15_000) return;
+    lastRefreshRef.current = now;
+    try {
+      const [boot, prod, art] = await Promise.all([
+        fetch('/api/bootstrap', { cache: 'no-store' }).then((r) => (r.ok ? parseJsonSafe<any>(r) : null)),
+        fetch('/api/products', { cache: 'no-store' }).then((r) => (r.ok ? parseJsonSafe<any>(r) : null)),
+        fetch('/api/articles', { cache: 'no-store' }).then((r) => (r.ok ? parseJsonSafe<any>(r) : null)),
+      ]);
+      if (boot) {
+        if (boot.brandSettings) setBrandSettings(boot.brandSettings);
+        if (boot.featureFlags) setFeatureFlags(boot.featureFlags);
+        setAiConfigured(Boolean(boot.aiConfigured));
+        setAdminClaimed(Boolean(boot.adminClaimed));
+      }
+      if (prod?.items?.length) setProducts(prod.items);
+      if (art?.items?.length) setArticles(art.items);
+    } catch {
+      // Offline / preview fallback keeps bundled demo catalog active
+    }
   }, []);
+
+  useEffect(() => {
+    refreshCatalog(true);
+    const onResume = () => {
+      if (document.visibilityState === 'visible') {
+        refreshCatalog(false);
+        window.dispatchEvent(new Event('mc360:check-update'));
+      }
+    };
+    const onFocus = () => {
+      refreshCatalog(false);
+      window.dispatchEvent(new Event('mc360:check-update'));
+    };
+    document.addEventListener('visibilitychange', onResume);
+    window.addEventListener('focus', onFocus);
+    return () => {
+      document.removeEventListener('visibilitychange', onResume);
+      window.removeEventListener('focus', onFocus);
+    };
+  }, [refreshCatalog]);
 
   // Firebase startup connection check + Auth readiness subscription
   useEffect(() => {
@@ -289,12 +312,17 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
   const navigate = useCallback((to: string) => {
     const clean = to.startsWith('/') ? to : `/${to}`;
-    if (typeof window !== 'undefined' && window.location.pathname !== clean) {
+    const alreadyHere = typeof window !== 'undefined' && window.location.pathname === clean;
+    if (typeof window !== 'undefined' && !alreadyHere) {
       window.history.pushState({}, '', clean);
     }
     setPath(clean);
-    window.scrollTo({ top: 0, behavior: 'auto' });
-  }, []);
+    if (clean === '/') {
+      refreshCatalog(true);
+      window.dispatchEvent(new Event('mc360:check-update'));
+    }
+    window.scrollTo({ top: 0, behavior: alreadyHere ? 'smooth' : 'auto' });
+  }, [refreshCatalog]);
 
   const setLang = useCallback((l: Language) => {
     setLangState(l);
@@ -473,6 +501,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         clearCart,
         cartDrawerOpen,
         setCartDrawerOpen,
+        refreshCatalog,
         wishlist,
         toggleWishlist,
         lastOrder,

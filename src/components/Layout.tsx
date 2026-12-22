@@ -18,7 +18,7 @@ import {
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { formatVnd } from '../lib/format';
-import { OfflineIndicator, PWAInstallButton } from './PWA';
+import { OfflineIndicator, PWAInstallButton, UpdatePrompt } from './PWA';
 import { EASE_OUT_EXPO, ScrollProgressBar } from './Motion';
 
 export const BrandLogo: React.FC<{ onClick?: () => void }> = ({ onClick }) => {
@@ -125,6 +125,7 @@ export const AppLayout: React.FC<{ children: React.ReactNode }> = ({ children })
         {children}
         <ToastStack toasts={toasts} />
         <OfflineIndicator />
+        <UpdatePrompt />
       </div>
     );
   }
@@ -629,6 +630,7 @@ export const AppLayout: React.FC<{ children: React.ReactNode }> = ({ children })
 
       <ToastStack toasts={toasts} />
       <OfflineIndicator />
+      <UpdatePrompt />
     </div>
   );
 };
