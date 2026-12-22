@@ -150,12 +150,45 @@ export const OfflineIndicator: React.FC = () => {
   );
 };
 
-/** Subtle floating banner prompting the user to refresh when a new build/version is deployed. */
+/** Clear Cache Storage, unregister stale Service Workers, and reload from network bypassing HTTP cache. */
+export async function clearCachesAndReload(): Promise<void> {
+  try {
+    if ('caches' in window) {
+      const keys = await caches.keys();
+      await Promise.all(keys.map((key) => caches.delete(key)));
+    }
+  } catch {
+    // Ignore storage errors in restricted webviews
+  }
+
+  try {
+    if ('serviceWorker' in navigator) {
+      const registrations = await navigator.serviceWorker.getRegistrations();
+      await Promise.all(
+        registrations.map(async (reg) => {
+          try {
+            reg.waiting?.postMessage({ type: 'SKIP_WAITING' });
+          } catch {
+            // ignore
+          }
+          await reg.unregister();
+        })
+      );
+    }
+  } catch {
+    // Ignore SW errors
+  }
+
+  const url = new URL(window.location.href);
+  url.searchParams.set('_v', String(Date.now()));
+  window.location.replace(url.toString());
+}
+
+/** Subtle floating banner prompting the user to clear old cache and refresh when a new build is deployed. */
 export const UpdatePrompt: React.FC = () => {
   const [hasUpdate, setHasUpdate] = useState(false);
   const [dismissed, setDismissed] = useState(false);
   const [reloading, setReloading] = useState(false);
-  const updateSWRef = useRef<((reloadPage?: boolean) => Promise<void>) | null>(null);
   const registrationRef = useRef<ServiceWorkerRegistration | null>(null);
   const lastCheckRef = useRef(0);
 
@@ -166,7 +199,7 @@ export const UpdatePrompt: React.FC = () => {
 
     // 1. Register PWA service worker with manual refresh prompt
     if (import.meta.env.PROD && 'serviceWorker' in navigator) {
-      updateSWRef.current = registerSW({
+      registerSW({
         immediate: true,
         onNeedRefresh() {
           setDismissed(false);
@@ -174,6 +207,7 @@ export const UpdatePrompt: React.FC = () => {
         },
         onRegisteredSW(_swUrl, r) {
           registrationRef.current = r ?? null;
+          r?.update().catch(() => null);
         },
       });
     }
@@ -182,12 +216,18 @@ export const UpdatePrompt: React.FC = () => {
     const checkVersion = async (force = false) => {
       if (!import.meta.env.PROD || !navigator.onLine) return;
       const now = Date.now();
-      if (!force && now - lastCheckRef.current < 30_000) return;
+      if (!force && now - lastCheckRef.current < 15_000) return;
       lastCheckRef.current = now;
 
       try {
         registrationRef.current?.update().catch(() => null);
-        const res = await fetch(`/version.json?t=${now}`, { cache: 'no-store' });
+        const res = await fetch(`/version.json?t=${now}`, {
+          cache: 'no-store',
+          headers: {
+            'Cache-Control': 'no-cache, no-store, must-revalidate',
+            Pragma: 'no-cache',
+          },
+        });
         if (!res.ok) return;
         const data = await parseJsonSafe<{ version?: string }>(res);
         if (data?.version && currentBuild && data.version !== currentBuild) {
@@ -199,37 +239,38 @@ export const UpdatePrompt: React.FC = () => {
       }
     };
 
+    // Check immediately when the app opens
+    void checkVersion(true);
+
     const onCustomCheck = () => {
-      checkVersion(true);
+      void checkVersion(true);
     };
     const onVisibility = () => {
       if (document.visibilityState === 'visible') {
-        checkVersion(false);
+        void checkVersion(false);
       }
+    };
+    const onFocus = () => {
+      void checkVersion(false);
     };
 
     window.addEventListener('mc360:check-update', onCustomCheck);
+    window.addEventListener('focus', onFocus);
     document.addEventListener('visibilitychange', onVisibility);
-    const intervalId = window.setInterval(() => checkVersion(false), 3 * 60_000);
+    const intervalId = window.setInterval(() => void checkVersion(false), 60_000);
 
     return () => {
       window.removeEventListener('mc360:check-update', onCustomCheck);
+      window.removeEventListener('focus', onFocus);
       document.removeEventListener('visibilitychange', onVisibility);
       window.clearInterval(intervalId);
     };
   }, []);
 
   const handleReload = async () => {
+    if (reloading) return;
     setReloading(true);
-    try {
-      if (updateSWRef.current) {
-        await updateSWRef.current(true);
-        return;
-      }
-    } catch {
-      // Fallback to standard hard reload
-    }
-    window.location.reload();
+    await clearCachesAndReload();
   };
 
   return (
@@ -250,7 +291,7 @@ export const UpdatePrompt: React.FC = () => {
               Đã có phiên bản cập nhật mới
             </p>
             <p className="text-[11px] text-[#786F65] dark:text-[#B9B2A8]">
-              Tải lại để dùng bản mới nhất.
+              Xóa cache cũ để dùng bản mới nhất.
             </p>
           </div>
           <button

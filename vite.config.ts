@@ -7,7 +7,9 @@ import {VitePWA} from 'vite-plugin-pwa';
 
 export default defineConfig(() => {
   const buildVersion =
-    process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 8) || `build-${Date.now()}`;
+    process.env.VERCEL_DEPLOYMENT_ID ||
+    process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 8) ||
+    `build-${Date.now()}`;
 
   return {
     define: {
@@ -51,14 +53,36 @@ export default defineConfig(() => {
           ],
         },
         workbox: {
+          cleanupOutdatedCaches: true,
           maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
-          globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2}'],
-          globIgnores: ['**/version.json'],
-          navigateFallbackDenylist: [/^\/api\//, /^\/version\.json/, /^\/account/, /^\/admin/, /^\/b2b\/receivables/],
+          // Never precache index.html so online visits always fetch the latest release immediately
+          globPatterns: ['**/*.{js,css,ico,png,svg,woff,woff2}'],
+          globIgnores: ['**/version.json', '**/index.html', '**/sw.js', '**/workbox-*.js'],
+          navigateFallback: null,
           runtimeCaching: [
             {
               urlPattern: /\/version\.json(\?.*)?$/i,
               handler: 'NetworkOnly',
+            },
+            {
+              urlPattern: /\/api\//i,
+              handler: 'NetworkOnly',
+            },
+            {
+              urlPattern: ({request, url}) =>
+                request.mode === 'navigate' &&
+                !url.pathname.startsWith('/api/') &&
+                !url.pathname.startsWith('/version.json'),
+              handler: 'NetworkFirst',
+              options: {
+                cacheName: 'mc360-html-pages',
+                networkTimeoutSeconds: 3,
+                expiration: {
+                  maxEntries: 10,
+                  maxAgeSeconds: 60 * 60 * 24,
+                },
+                cacheableResponse: {statuses: [200]},
+              },
             },
             {
               urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,

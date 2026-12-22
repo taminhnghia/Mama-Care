@@ -19,8 +19,22 @@ async function start() {
   } else {
     const distPath = path.resolve(__dirname, 'dist');
     if (fs.existsSync(distPath)) {
-      app.use(express.static(distPath));
+      const noCacheFiles = new Set(['index.html', 'sw.js', 'version.json', 'manifest.webmanifest']);
+      app.use(
+        express.static(distPath, {
+          setHeaders(res, filePath) {
+            if (noCacheFiles.has(path.basename(filePath))) {
+              res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
+              res.setHeader('Pragma', 'no-cache');
+              res.setHeader('Expires', '0');
+            }
+          },
+        })
+      );
       app.get('*', (_req, res) => {
+        res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
+        res.setHeader('Pragma', 'no-cache');
+        res.setHeader('Expires', '0');
         res.sendFile(path.join(distPath, 'index.html'));
       });
     }

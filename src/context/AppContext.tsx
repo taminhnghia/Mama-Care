@@ -226,10 +226,17 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     if (!force && now - lastRefreshRef.current < 15_000) return;
     lastRefreshRef.current = now;
     try {
+      const fetchInit: RequestInit = {
+        cache: 'no-store',
+        headers: {
+          'Cache-Control': 'no-cache, no-store, must-revalidate',
+          Pragma: 'no-cache',
+        },
+      };
       const [boot, prod, art] = await Promise.all([
-        fetch('/api/bootstrap', { cache: 'no-store' }).then((r) => (r.ok ? parseJsonSafe<any>(r) : null)),
-        fetch('/api/products', { cache: 'no-store' }).then((r) => (r.ok ? parseJsonSafe<any>(r) : null)),
-        fetch('/api/articles', { cache: 'no-store' }).then((r) => (r.ok ? parseJsonSafe<any>(r) : null)),
+        fetch(`/api/bootstrap?_t=${now}`, fetchInit).then((r) => (r.ok ? parseJsonSafe<any>(r) : null)),
+        fetch(`/api/products?_t=${now}`, fetchInit).then((r) => (r.ok ? parseJsonSafe<any>(r) : null)),
+        fetch(`/api/articles?_t=${now}`, fetchInit).then((r) => (r.ok ? parseJsonSafe<any>(r) : null)),
       ]);
       if (boot) {
         if (boot.brandSettings) setBrandSettings(boot.brandSettings);
