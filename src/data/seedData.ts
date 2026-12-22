@@ -25,7 +25,7 @@ export const DEFAULT_BRAND_SETTINGS: BrandSettings = {
   tenantId: 'tenant-quochung-mamacare',
   companyName: 'Quốc Hưng – Mama Care',
   brandName: 'Mama Care 360',
-  domain: 'https://mamacare360.vercel.app',
+  domain: 'https://mama-care-eta.vercel.app',
   taglineVi: 'Đồng hành cùng mẹ. Vun đắp tương lai.',
   taglineEn: 'Care for Every Moment.',
   currency: 'VND',

@@ -45,6 +45,7 @@ export default defineConfig(() => {
           ],
         },
         workbox: {
+          maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
           globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2}'],
           navigateFallbackDenylist: [/^\/api\//, /^\/account/, /^\/admin/, /^\/b2b\/receivables/],
           runtimeCaching: [
@@ -99,7 +100,7 @@ export default defineConfig(() => {
       },
     ],
     optimizeDeps: {
-      include: ['react', 'react-dom', 'react-dom/client', 'lucide-react'],
+      include: ['react', 'react-dom', 'react-dom/client', 'lucide-react', 'framer-motion'],
     },
     resolve: {
       dedupe: ['react', 'react-dom'],

@@ -5,4 +5,4 @@ Disallow: /account/
 Disallow: /b2b/receivables
 Disallow: /api/
 
-Sitemap: https://mamacare360.vercel.app/sitemap.xml
+Sitemap: https://mama-care-eta.vercel.app/sitemap.xml

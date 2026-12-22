@@ -4,7 +4,7 @@ import { useApp } from '../context/AppContext';
 import { formatVnd } from '../lib/format';
 
 export const RewardsPage: React.FC<{ tab?: 'overview' | 'benefits' | 'redeem' }> = ({ tab = 'overview' }) => {
-  const { user, navigate } = useApp();
+  const { user, navigate, signInWithGoogle, googleAuthBusy } = useApp();
   const tiers = [
     { name: 'Mama Bronze', min: '0 điểm', benefit: 'Tích 1 điểm / 10.000đ đơn hợp lệ (cấu hình Demo)' },
     { name: 'Mama Silver', min: '500 điểm', benefit: 'Ưu đãi sinh nhật & hỗ trợ sớm (chờ kích hoạt)' },
@@ -25,7 +25,7 @@ export const RewardsPage: React.FC<{ tab?: 'overview' | 'benefits' | 'redeem' }>
             ['/rewards/benefits', 'Hạng thành viên'],
             ['/rewards/redeem', 'Đổi ưu đãi'],
           ].map(([href, label]) => (
-            <button key={href} type="button" onClick={() => navigate(href)} className="px-3.5 py-1.5 rounded-md border border-[#E3DBD0] dark:border-[#2C3932] text-xs font-medium hover:bg-[#F1E8DF]">
+            <button key={href} type="button" onClick={() => navigate(href)} className="px-3.5 py-1.5 rounded-md border border-[#E3DBD0] dark:border-[#2C3932] text-xs font-medium hover:bg-[#F1E8DF] dark:hover:bg-[#232D27] transition-colors whitespace-nowrap">
               {label}
             </button>
           ))}
@@ -34,11 +34,25 @@ export const RewardsPage: React.FC<{ tab?: 'overview' | 'benefits' | 'redeem' }>
 
       <div className="p-6 rounded-lg border border-[#E3DBD0] dark:border-[#2C3932] bg-[#F1E8DF]/55 dark:bg-[#1E2622] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
-          <p className="text-xs text-[#786F65]">Hạng hiện tại: <strong>{user?.membershipTier || 'Chưa đăng nhập'}</strong></p>
+          <p className="text-xs text-[#786F65] dark:text-[#B9B2A8]">Hạng hiện tại: <strong>{user?.membershipTier || 'Chưa đăng nhập'}</strong></p>
           <p className="text-2xl font-bold tabular-nums mt-1">{user?.pointsBalance ?? 0} điểm</p>
-          <p className="text-xs text-[#786F65] mt-1">Điểm chỉ ghi nhận khi đơn giao thành công và tự động đối ứng khi hủy / hoàn hàng.</p>
+          <p className="text-xs text-[#786F65] dark:text-[#B9B2A8] mt-1">Điểm chỉ ghi nhận khi đơn giao thành công và tự động đối ứng khi hủy / hoàn hàng.</p>
+          {!user && (
+            <button
+              type="button"
+              disabled={googleAuthBusy}
+              onClick={async () => {
+                const ok = await signInWithGoogle();
+                if (ok) navigate('/account');
+              }}
+              className="mt-4 inline-flex items-center gap-2.5 px-4 py-2 rounded-md border border-[#E3DBD0] dark:border-[#34423A] bg-[#FFFCF7] dark:bg-[#161E1A] text-xs font-semibold text-[#26382E] dark:text-[#F1ECE4] hover:border-[#426D58] transition-colors disabled:opacity-60"
+            >
+              <GoogleMark />
+              {googleAuthBusy ? 'Đang kết nối...' : 'Tham gia 1 chạm với Google'}
+            </button>
+          )}
         </div>
-        <Award className="w-9 h-9 text-[#426D58]" />
+        <Award className="w-9 h-9 text-[#426D58] dark:text-[#98BBA9] shrink-0" />
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -60,14 +74,29 @@ export const RewardsPage: React.FC<{ tab?: 'overview' | 'benefits' | 'redeem' }>
   );
 };
 
+const GoogleMark: React.FC = () => (
+  <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" className="shrink-0">
+    <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z" />
+    <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z" />
+    <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z" />
+    <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z" />
+  </svg>
+);
+
 export const AuthPage: React.FC<{ mode: 'login' | 'register' }> = ({ mode }) => {
-  const { setSession, navigate, notify } = useApp();
+  const { setSession, signInWithGoogle, googleAuthBusy, navigate, notify } = useApp();
   const [displayName, setDisplayName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [requestedRole, setRequestedRole] = useState('registered_customer');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+
+  const handleGoogleLogin = async () => {
+    setError('');
+    const ok = await signInWithGoogle();
+    if (ok) navigate('/account');
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -97,9 +126,36 @@ export const AuthPage: React.FC<{ mode: 'login' | 'register' }> = ({ mode }) => 
     <div className="max-w-[460px] mx-auto px-4 py-14">
       <div className="p-7 rounded-lg border border-[#E3DBD0] dark:border-[#2C3932] bg-[#FFFCF7] dark:bg-[#1C2420] space-y-5">
         <div>
-          <p className="text-xs text-[#426D58] dark:text-[#98BBA9] font-medium">Mama Care 360 · Tài khoản Demo</p>
+          <p className="text-xs text-[#426D58] dark:text-[#98BBA9] font-medium">Mama Care 360 · Thành viên</p>
           <h1 className="text-2xl font-bold mt-1">{mode === 'login' ? 'Đăng nhập' : 'Tạo tài khoản mới'}</h1>
+          <p className="text-xs text-[#786F65] dark:text-[#B9B2A8] mt-1">
+            Đăng ký thành viên 1 chạm qua Google ID — không cần mật khẩu, bảo mật dữ liệu riêng tư.
+          </p>
         </div>
+
+        {/* 1-Tap Google Sign-In */}
+        <button
+          type="button"
+          onClick={handleGoogleLogin}
+          disabled={googleAuthBusy || busy}
+          className="w-full py-3 px-4 rounded-md border border-[#E3DBD0] dark:border-[#34423A] bg-white dark:bg-[#161E1A] text-sm font-semibold text-[#26382E] dark:text-[#F1ECE4] hover:border-[#426D58] hover:bg-[#F1E8DF]/40 dark:hover:bg-[#232D27] transition-all flex items-center justify-center gap-3 active:scale-[0.99] disabled:opacity-60"
+        >
+          <GoogleMark />
+          <span>
+            {googleAuthBusy
+              ? 'Đang xác thực Google...'
+              : mode === 'register'
+                ? 'Đăng ký 1 chạm với Google'
+                : 'Tiếp tục với Google'}
+          </span>
+        </button>
+
+        <div className="flex items-center gap-3 text-[11px] text-[#786F65] dark:text-[#A9A39A]">
+          <span className="h-px flex-1 bg-[#E3DBD0] dark:bg-[#2C3932]" />
+          <span>hoặc tài khoản Demo nội bộ</span>
+          <span className="h-px flex-1 bg-[#E3DBD0] dark:bg-[#2C3932]" />
+        </div>
+
         {error && <p className="text-xs text-red-600 p-2.5 rounded-md bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900">{error}</p>}
         <form onSubmit={handleSubmit} className="space-y-4">
           {mode === 'register' && (
@@ -128,8 +184,8 @@ export const AuthPage: React.FC<{ mode: 'login' | 'register' }> = ({ mode }) => 
             <label className="block text-xs font-semibold mb-1.5">Mật khẩu</label>
             <input required type="password" minLength={6} value={password} onChange={(e) => setPassword(e.target.value)} className="w-full px-3 py-2.5 rounded-md border border-[#E3DBD0] dark:border-[#34423A] bg-[#FFFCF7] dark:bg-[#161E1A] text-sm" />
           </div>
-          <button type="submit" disabled={busy} className="w-full py-2.5 rounded-md bg-[#426D58] text-[#FFFCF7] text-sm font-medium hover:bg-[#355947] disabled:opacity-60">
-            {busy ? 'Đang xử lý...' : mode === 'login' ? 'Đăng nhập' : 'Đăng ký'}
+          <button type="submit" disabled={busy || googleAuthBusy} className="w-full py-2.5 rounded-md bg-[#426D58] text-[#FFFCF7] text-sm font-medium hover:bg-[#355947] transition-colors disabled:opacity-60">
+            {busy ? 'Đang xử lý...' : mode === 'login' ? 'Đăng nhập (Demo)' : 'Đăng ký (Demo)'}
           </button>
         </form>
         <div className="pt-3 border-t border-[#E3DBD0] dark:border-[#2C3932] flex items-center justify-between text-xs">
@@ -140,8 +196,8 @@ export const AuthPage: React.FC<{ mode: 'login' | 'register' }> = ({ mode }) => 
             Admin Login
           </button>
         </div>
-        <p className="text-[11px] text-[#786F65]">
-          Phiên đăng nhập lưu token trong bộ nhớ JS (không ghi vào localStorage). Không yêu cầu khai báo thai kỳ.
+        <p className="text-[11px] text-[#786F65] dark:text-[#A9A39A]">
+          Tài khoản Google được đồng bộ bảo mật vào Firestore (email tách riêng khỏi hồ sơ hiển thị). Không yêu cầu khai báo tình trạng thai kỳ.
         </p>
       </div>
     </div>
@@ -149,8 +205,9 @@ export const AuthPage: React.FC<{ mode: 'login' | 'register' }> = ({ mode }) => 
 };
 
 export const AccountPage: React.FC<{ section?: string }> = ({ section }) => {
-  const { user, setSession, navigate, wishlist, products, lastOrder, notify } = useApp();
+  const { user, signOutAll, setMarketingConsent, navigate, wishlist, products, lastOrder, notify } = useApp();
   const [subStatus, setSubStatus] = useState<'active' | 'paused' | 'cancelled'>('active');
+  const [consentBusy, setConsentBusy] = useState(false);
 
   if (!user) {
     return (
@@ -165,17 +222,46 @@ export const AccountPage: React.FC<{ section?: string }> = ({ section }) => {
     );
   }
 
+  const handleConsentToggle = async (next: boolean) => {
+    setConsentBusy(true);
+    try {
+      await setMarketingConsent(next);
+    } catch (err) {
+      notify(err instanceof Error ? err.message : 'Chưa thể cập nhật tùy chọn', 'error');
+    } finally {
+      setConsentBusy(false);
+    }
+  };
+
+  const initial = (user.displayName || user.email || 'M').charAt(0).toUpperCase();
+
   return (
     <div className="max-w-[1100px] mx-auto px-4 md:px-6 py-10">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#E3DBD0] dark:border-[#2C3932]">
-        <div>
-          <h1 className="text-2xl font-bold">{user.displayName}</h1>
-          <p className="text-xs text-[#786F65]">{user.email} · {user.membershipTier} · Vai trò: {user.roles.join(', ')}</p>
+        <div className="flex items-center gap-3.5">
+          {user.photoURL ? (
+            <img
+              src={user.photoURL}
+              alt={user.displayName}
+              referrerPolicy="no-referrer"
+              className="w-12 h-12 rounded-full object-cover border border-[#E3DBD0] dark:border-[#34423A] shrink-0"
+            />
+          ) : (
+            <div className="w-12 h-12 rounded-full bg-[#426D58] text-[#FFFCF7] flex items-center justify-center text-lg font-semibold shrink-0">
+              {initial}
+            </div>
+          )}
+          <div>
+            <h1 className="text-2xl font-bold">{user.displayName}</h1>
+            <p className="text-xs text-[#786F65] dark:text-[#B9B2A8]">
+              {user.email} · {user.membershipTier} · {user.authProvider === 'google' ? 'Google ID' : 'Phiên Demo'}
+            </p>
+          </div>
         </div>
         <button
           type="button"
-          onClick={() => { setSession(null, null); navigate('/'); notify('Đã đăng xuất', 'info'); }}
-          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md border border-[#E3DBD0] dark:border-[#34423A] text-xs font-medium self-start"
+          onClick={async () => { await signOutAll(); navigate('/'); }}
+          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md border border-[#E3DBD0] dark:border-[#34423A] text-xs font-medium self-start hover:bg-[#F1E8DF] dark:hover:bg-[#232D27] transition-colors"
         >
           <LogOut className="w-3.5 h-3.5" /> Đăng xuất
         </button>
@@ -190,7 +276,7 @@ export const AccountPage: React.FC<{ section?: string }> = ({ section }) => {
           ['/account/subscriptions', 'Đặt định kỳ'],
           ['/account/privacy', 'Quyền riêng tư'],
         ].map(([href, label]) => (
-          <button key={href} type="button" onClick={() => navigate(href)} className="px-3.5 py-1.5 rounded-md border border-[#E3DBD0] dark:border-[#2C3932] text-xs font-medium hover:bg-[#F1E8DF] dark:hover:bg-[#232D27]">
+          <button key={href} type="button" onClick={() => navigate(href)} className="px-3.5 py-1.5 rounded-md border border-[#E3DBD0] dark:border-[#2C3932] text-xs font-medium hover:bg-[#F1E8DF] dark:hover:bg-[#232D27] transition-colors">
             {label}
           </button>
         ))}
@@ -234,19 +320,39 @@ export const AccountPage: React.FC<{ section?: string }> = ({ section }) => {
             </div>
           </div>
         ) : section === 'privacy' ? (
-          <div className="space-y-3">
+          <div className="space-y-4">
             <div className="flex items-center gap-2 text-sm font-semibold"><Shield className="w-4 h-4 text-[#426D58]" /> Quản lý dữ liệu cá nhân</div>
-            <p className="text-xs text-[#786F65]">Dữ liệu hành trình & sức khỏe được tách biệt khỏi CRM Marketing. Bạn có thể yêu cầu xuất hoặc xóa dữ liệu.</p>
-            <div className="flex gap-2">
-              <button type="button" onClick={() => notify('Đã ghi nhận yêu cầu xuất dữ liệu (Demo)', 'info')} className="px-4 py-2 rounded-md border border-[#E3DBD0] text-xs font-medium">Yêu cầu xuất dữ liệu</button>
+            <p className="text-xs text-[#786F65] dark:text-[#B9B2A8]">Dữ liệu hành trình & sức khỏe được tách biệt khỏi CRM Marketing. Email và tùy chọn liên hệ được lưu riêng biệt.</p>
+            <label className="flex items-start gap-3 p-3.5 rounded-md border border-[#E3DBD0] dark:border-[#2C3932] bg-[#F1E8DF]/35 dark:bg-[#161E1A] cursor-pointer">
+              <input
+                type="checkbox"
+                checked={Boolean(user.marketingConsent)}
+                disabled={consentBusy || user.authProvider !== 'google'}
+                onChange={(e) => handleConsentToggle(e.target.checked)}
+                className="mt-0.5 accent-[#426D58]"
+              />
+              <span className="text-xs text-[#26382E] dark:text-[#F1ECE4]">
+                <strong>Đồng ý nhận bản tin kiến thức qua email</strong>
+                <span className="block text-[#786F65] dark:text-[#A9A39A] mt-0.5">
+                  {user.authProvider === 'google'
+                    ? 'Tự nguyện hoàn toàn — đồng bộ bảo mật trực tiếp với tài khoản Google của bạn trên Firestore.'
+                    : 'Đăng nhập bằng Google ID để đồng bộ tùy chọn này trên đám mây.'}
+                </span>
+              </span>
+            </label>
+            <div className="flex flex-wrap gap-2">
+              <button type="button" onClick={() => notify('Đã ghi nhận yêu cầu xuất dữ liệu (Demo)', 'info')} className="px-4 py-2 rounded-md border border-[#E3DBD0] dark:border-[#34423A] text-xs font-medium">Yêu cầu xuất dữ liệu</button>
               <button type="button" onClick={() => notify('Đã ghi nhận yêu cầu xóa tài khoản (Demo)', 'info')} className="px-4 py-2 rounded-md border border-red-300 text-red-600 text-xs font-medium">Yêu cầu xóa dữ liệu</button>
             </div>
           </div>
         ) : (
           <div className="space-y-2 text-sm">
             <h2 className="font-semibold">Tổng quan tài khoản</h2>
-            <p className="text-[#786F65]">Điểm thưởng: <strong className="tabular-nums text-[#26382E] dark:text-[#F1ECE4]">{user.pointsBalance}</strong></p>
-            <p className="text-[#786F65]">Sản phẩm yêu thích: <strong className="tabular-nums text-[#26382E] dark:text-[#F1ECE4]">{wishlist.length}</strong></p>
+            <p className="text-[#786F65] dark:text-[#B9B2A8]">Điểm thưởng: <strong className="tabular-nums text-[#26382E] dark:text-[#F1ECE4]">{user.pointsBalance}</strong></p>
+            <p className="text-[#786F65] dark:text-[#B9B2A8]">Sản phẩm yêu thích: <strong className="tabular-nums text-[#26382E] dark:text-[#F1ECE4]">{wishlist.length}</strong></p>
+            <p className="text-[#786F65] dark:text-[#B9B2A8]">
+              Phương thức đăng nhập: <strong className="text-[#26382E] dark:text-[#F1ECE4]">{user.authProvider === 'google' ? 'Google ID (đồng bộ Firestore)' : 'Tài khoản Demo nội bộ'}</strong>
+            </p>
           </div>
         )}
       </div>
@@ -255,7 +361,7 @@ export const AccountPage: React.FC<{ section?: string }> = ({ section }) => {
 };
 
 export const AffiliatePage: React.FC<{ tab?: string }> = ({ tab }) => {
-  const { notify, navigate } = useApp();
+  const { notify, navigate, brandSettings } = useApp();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [channel, setChannel] = useState('');
@@ -278,7 +384,7 @@ export const AffiliatePage: React.FC<{ tab?: string }> = ({ tab }) => {
     }
   };
 
-  const refUrl = `https://mamacare360.vercel.app/shop?ref=${submittedCode || 'MAMA-DEMO-A'}`;
+  const refUrl = `${brandSettings.domain.replace(/\/+$/, '')}/shop?ref=${submittedCode || 'MAMA-DEMO-A'}`;
 
   return (
     <div className="max-w-[1100px] mx-auto px-4 md:px-6 py-10 space-y-8">

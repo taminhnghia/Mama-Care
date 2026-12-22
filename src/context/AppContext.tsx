@@ -1,4 +1,5 @@
-import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
+import { onAuthStateChanged, signInWithPopup, signOut as firebaseSignOut } from 'firebase/auth';
 import type {
   AcademyArticle,
   AuthUser,
@@ -14,6 +15,13 @@ import {
   DEMO_ARTICLES,
   DEMO_PRODUCTS,
 } from '../data/seedData';
+import {
+  auth,
+  googleProvider,
+  testConnection,
+  updateMemberMarketingConsent,
+  upsertGoogleMemberProfile,
+} from '../lib/firebase';
 
 export interface CartItem {
   productId: string;
@@ -57,9 +65,14 @@ interface AppContextValue {
   aiConfigured: boolean;
   adminClaimed: boolean;
   setAdminClaimed: (v: boolean) => void;
+  authReady: boolean;
+  googleAuthBusy: boolean;
   user: AuthUser | null;
   token: string | null;
   setSession: (token: string | null, user: AuthUser | null) => void;
+  signInWithGoogle: () => Promise<boolean>;
+  signOutAll: () => Promise<void>;
+  setMarketingConsent: (consent: boolean) => Promise<void>;
   cart: CartItem[];
   cartCount: number;
   addToCart: (productId: string, variantId: string, quantity?: number, giftMessage?: string) => void;
@@ -99,6 +112,25 @@ const initialJourney: JourneySessionState = {
   },
 };
 
+const COMPANY_ID = 'company-quochung-mamacare';
+
+function formatGoogleAuthError(err: unknown): string {
+  const code = (err as { code?: string })?.code || '';
+  if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') {
+    return 'Bạn đã đóng cửa sổ đăng nhập Google.';
+  }
+  if (code === 'auth/popup-blocked') {
+    return 'Trình duyệt đang chặn cửa sổ bật lên. Vui lòng cho phép popup rồi thử lại.';
+  }
+  if (code === 'auth/unauthorized-domain') {
+    return 'Tên miền này chưa được thêm vào Authorized Domains trong Firebase Console.';
+  }
+  if (code === 'auth/network-request-failed') {
+    return 'Kết nối mạng không ổn định. Vui lòng thử lại.';
+  }
+  return err instanceof Error ? err.message : 'Chưa thể đăng nhập bằng Google.';
+}
+
 export function AppProvider({ children }: { children: React.ReactNode }) {
   const [path, setPath] = useState<string>(() =>
     typeof window !== 'undefined' ? window.location.pathname || '/' : '/'
@@ -127,7 +159,12 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
   // Auth token & sensitive journey state stay strictly in JS memory (never localStorage)
   const [token, setToken] = useState<string | null>(null);
+  const tokenRef = useRef<string | null>(null);
+  tokenRef.current = token;
+
   const [user, setUser] = useState<AuthUser | null>(null);
+  const [authReady, setAuthReady] = useState(false);
+  const [googleAuthBusy, setGoogleAuthBusy] = useState(false);
   const [journey, setJourney] = useState<JourneySessionState>(initialJourney);
 
   const [cart, setCart] = useState<CartItem[]>(() => {
@@ -203,6 +240,52 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       });
   }, []);
 
+  // Firebase startup connection check + Auth readiness subscription
+  useEffect(() => {
+    testConnection();
+    const unsubscribe = onAuthStateChanged(auth, async (fbUser) => {
+      if (fbUser && !tokenRef.current) {
+        try {
+          const synced = await upsertGoogleMemberProfile(fbUser);
+          setUser({
+            id: synced.uid,
+            uid: synced.uid,
+            tenantId: synced.tenantId,
+            companyId: COMPANY_ID,
+            displayName: synced.displayName,
+            email: synced.email,
+            photoURL: synced.photoURL,
+            roles: ['registered_customer'],
+            membershipTier: synced.membershipTier,
+            pointsBalance: synced.pointsBalance,
+            authProvider: 'google',
+            marketingConsent: synced.marketingConsent,
+          });
+        } catch (err) {
+          console.error('Failed to sync Google member profile:', err);
+          setUser({
+            id: fbUser.uid,
+            uid: fbUser.uid,
+            tenantId: 'tenant-quochung-mamacare',
+            companyId: COMPANY_ID,
+            displayName: fbUser.displayName || fbUser.email?.split('@')[0] || 'Thành viên',
+            email: fbUser.email || '',
+            photoURL: fbUser.photoURL || undefined,
+            roles: ['registered_customer'],
+            membershipTier: 'Mama Bronze',
+            pointsBalance: 0,
+            authProvider: 'google',
+            marketingConsent: false,
+          });
+        }
+      } else if (!fbUser && !tokenRef.current) {
+        setUser((prev) => (prev?.authProvider === 'google' ? null : prev));
+      }
+      setAuthReady(true);
+    });
+    return () => unsubscribe();
+  }, []);
+
   const navigate = useCallback((to: string) => {
     const clean = to.startsWith('/') ? to : `/${to}`;
     if (typeof window !== 'undefined' && window.location.pathname !== clean) {
@@ -231,8 +314,75 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
   const setSession = useCallback((t: string | null, u: AuthUser | null) => {
     setToken(t);
-    setUser(u);
+    setUser(u ? { ...u, authProvider: u.authProvider || 'demo' } : null);
   }, []);
+
+  const signInWithGoogle = useCallback(async (): Promise<boolean> => {
+    setGoogleAuthBusy(true);
+    try {
+      const cred = await signInWithPopup(auth, googleProvider);
+      const synced = await upsertGoogleMemberProfile(cred.user);
+      setToken(null);
+      setUser({
+        id: synced.uid,
+        uid: synced.uid,
+        tenantId: synced.tenantId,
+        companyId: COMPANY_ID,
+        displayName: synced.displayName,
+        email: synced.email,
+        photoURL: synced.photoURL,
+        roles: ['registered_customer'],
+        membershipTier: synced.membershipTier,
+        pointsBalance: synced.pointsBalance,
+        authProvider: 'google',
+        marketingConsent: synced.marketingConsent,
+      });
+      notify(
+        lang === 'vi'
+          ? `Chào mừng ${synced.displayName} đã đồng hành cùng Mama Care!`
+          : `Welcome ${synced.displayName}!`,
+        'success'
+      );
+      return true;
+    } catch (err) {
+      notify(formatGoogleAuthError(err), 'error');
+      return false;
+    } finally {
+      setGoogleAuthBusy(false);
+    }
+  }, [lang, notify]);
+
+  const signOutAll = useCallback(async () => {
+    try {
+      if (auth.currentUser) {
+        await firebaseSignOut(auth);
+      }
+    } catch (err) {
+      console.error('Firebase signOut error:', err);
+    } finally {
+      setToken(null);
+      setUser(null);
+      notify(lang === 'vi' ? 'Đã đăng xuất khỏi tài khoản' : 'Signed out', 'info');
+    }
+  }, [lang, notify]);
+
+  const setMarketingConsent = useCallback(
+    async (consent: boolean) => {
+      if (!user || user.authProvider !== 'google' || !user.uid) {
+        notify('Tùy chọn này chỉ đồng bộ đám mây với tài khoản Google.', 'info');
+        return;
+      }
+      await updateMemberMarketingConsent(user.uid, consent);
+      setUser((prev) => (prev ? { ...prev, marketingConsent: consent } : prev));
+      notify(
+        consent
+          ? 'Đã bật nhận bản tin kiến thức qua email.'
+          : 'Đã tắt nhận bản tin tiếp thị qua email.',
+        'success'
+      );
+    },
+    [notify, user]
+  );
 
   const addToCart = useCallback(
     (productId: string, variantId: string, quantity = 1, giftMessage?: string) => {
@@ -306,9 +456,14 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         aiConfigured,
         adminClaimed,
         setAdminClaimed,
+        authReady,
+        googleAuthBusy,
         user,
         token,
         setSession,
+        signInWithGoogle,
+        signOutAll,
+        setMarketingConsent,
         cart,
         cartCount,
         addToCart,

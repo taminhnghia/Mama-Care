@@ -33,6 +33,10 @@ export interface AuthUser {
   pointsBalance: number;
   b2bApproved?: boolean;
   affiliateCode?: string;
+  uid?: string;
+  photoURL?: string;
+  authProvider?: 'google' | 'demo';
+  marketingConsent?: boolean;
 }
 
 export interface ProductVariant {
