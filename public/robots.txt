@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /account/
+Disallow: /b2b/receivables
+Disallow: /api/
+
+Sitemap: https://mamacare360.vercel.app/sitemap.xml

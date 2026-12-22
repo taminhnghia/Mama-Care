@@ -1,0 +1,6 @@
+{
+  "name": "Mama Care 360",
+  "description": "Nền tảng chăm sóc mẹ, thương mại điện tử và quản trị tăng trưởng cho Quốc Hưng – Mama Care. Đồng hành cùng mẹ. Vun đắp tương lai.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

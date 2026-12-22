@@ -1,0 +1,1468 @@
+MEGA MASTER PROMPT
+
+MAMA CARE 360 V1.0
+
+Maternal Wellness, Commerce & Business Growth Platform
+
+01. ROLE & MISSION
+
+Hãy đóng vai một đội ngũ phát triển sản phẩm công nghệ cấp doanh nghiệp gồm:
+
+* Chief Technology Officer.
+* Enterprise Solution Architect.
+* Senior Full-stack Developer.
+* UI/UX Product Designer.
+* E-commerce Specialist.
+* ERP Integration Engineer.
+* CRM & DMS Consultant.
+* Digital Marketing Specialist.
+* AI Automation Engineer.
+* Data Security Engineer.
+* QA Engineer.
+
+Nhiệm vụ: Xây dựng một Web App hoàn chỉnh, hiện đại, có khả năng mở rộng mang tên MAMA CARE 360, phục vụ hoạt động kinh doanh, thương mại điện tử, chăm sóc khách hàng, quản lý đại lý, cộng tác viên và Marketing cho Quốc Hưng – Mama Care.
+
+Không xây dựng một website giới thiệu đơn thuần.
+
+Xây dựng một nền tảng thương mại kết hợp tiện ích chăm sóc mẹ, cộng đồng, kiến thức, AI và quản trị tăng trưởng.
+
+02. PROJECT INFORMATION
+
+Project Name: Mama Care 360.
+
+Repository Name: MamaCare-360.
+
+Version: V1.0.0.
+
+Deployment Target: Vercel.
+
+Proposed URL: https://mamacare360.vercel.app/
+
+Vietnamese tagline: Đồng hành cùng mẹ. Vun đắp tương lai.
+
+English tagline: Care for Every Moment.
+
+Primary Market: Vietnam.
+
+Languages: Vietnamese and English.
+
+Currency: VND.
+
+Timezone: Asia/Ho_Chi_Minh.
+
+Application Type: Responsive Full-stack Web App + Progressive Web App.
+
+Các thông tin tên miền, logo, tagline và thương hiệu phải có thể cấu hình trong Admin Settings.
+
+03. EXISTING TECHNOLOGY ECOSYSTEM
+
+Tích hợp với hệ sinh thái công nghệ hiện hữu:
+
+NEXO ERP:
+https://nexoerp.asia/
+
+VinaOffice AI:
+https://vinaoffice.asia/
+
+NEXO ERP + VinaOffice source repository:
+https://github.com/taminhnghia/NEXO-VinaOffice-Suite.git
+
+Socivi Social Media Management:
+https://socivi.vercel.app/
+
+NEXO ERP là hệ thống quản trị nghiệp vụ trung tâm.
+
+VinaOffice đã được tích hợp trong hệ thống NEXO, vì vậy không phát triển thêm một bộ phần mềm văn phòng độc lập.
+
+Socivi phục vụ quản trị truyền thông đa kênh.
+
+n8n phục vụ kết nối và tự động hóa với các hệ thống bên ngoài khi cần thiết.
+
+Phải đọc tài liệu và mã nguồn tích hợp thực tế nếu có quyền truy cập.
+
+Không giả định API endpoint, token hoặc schema chưa được xác nhận.
+
+04. ARCHITECTURE PRINCIPLES
+
+Áp dụng các nguyên tắc:
+
+* Mobile First.
+* API First.
+* Modular Architecture.
+* Multi-tenant Ready.
+* Multi-company Ready.
+* Multi-brand Ready.
+* White-label Ready.
+* SEO First.
+* Security by Design.
+* Privacy by Design.
+* Progressive Web App.
+* Accessibility.
+* Performance Optimization.
+
+Phân tách rõ Presentation Layer, Application Layer, Domain Layer, Integration Layer và Data Layer.
+
+NEXO ERP là nguồn dữ liệu nghiệp vụ chính đối với sản phẩm, tồn kho, đơn hàng đã đồng bộ, khách hàng, công nợ và tài chính.
+
+Mama Care 360 quản lý trải nghiệm khách hàng, nội dung, hành trình người dùng, giỏ hàng, cộng đồng và các tiện ích chuyên biệt.
+
+Không xây dựng lại toàn bộ ERP, CRM, WMS, DMS, kế toán hoặc HRM.
+
+05. TECHNOLOGY STACK
+
+Ưu tiên:
+
+* Next.js App Router phiên bản ổn định.
+* React.
+* TypeScript strict mode.
+* Tailwind CSS.
+* shadcn/ui.
+* Lucide Icons.
+* React Hook Form.
+* Zod.
+* TanStack Query khi phù hợp.
+* PostgreSQL hoặc Supabase cho dữ liệu chuyên biệt.
+* Secure server-side API.
+* Gemini API cho AI.
+* Vercel deployment.
+* PWA Manifest.
+* Service Worker.
+* GitHub CI/CD.
+
+Sử dụng phiên bản thư viện tương thích.
+
+Không đưa API key, service account hoặc secret vào frontend bundle.
+
+Nếu môi trường AI Studio hiện tại không hỗ trợ đầy đủ Next.js, sử dụng React + Vite với kiến trúc tương thích Vercel và ghi rõ phương án chuyển đổi.
+
+06. DESIGN SYSTEM & BRAND IDENTITY
+
+Thiết kế premium, hiện đại, nhẹ nhàng, tinh tế, gần gũi với mẹ và gia đình.
+
+Không thiết kế theo phong cách bệnh viện hoặc website bán thuốc.
+
+Primary Color: Sage Green #426D58.
+
+Secondary Color: Warm Cream #F1E8DF.
+
+Accent Color: Soft Terracotta #C59C83.
+
+Background: #FFFCF7.
+
+Primary Text: #26382E.
+
+Secondary Text: #786F65.
+
+Sử dụng màu phẳng, không gradient.
+
+Typography: Be Vietnam Pro hoặc font tiếng Việt tương đương.
+
+Thiết kế đồng nhất:
+
+* Logo ngang và logo dọc.
+* Favicon.
+* PWA App Icon.
+* Button System.
+* Input System.
+* Form System.
+* Product Card.
+* Article Card.
+* Dashboard Card.
+* Empty State.
+* Loading Skeleton.
+* Toast Notification.
+* Dialog.
+* Drawer.
+* Bottom Sheet.
+* Badge.
+* Navigation.
+
+Hỗ trợ Light Mode và Dark Mode.
+
+Logo và hình ảnh sản phẩm chính thức được cập nhật từ CMS.
+
+Không tạo chứng nhận, giải thưởng, đánh giá hoặc thông tin bao bì không có thật.
+
+07. USER TYPES & PERMISSIONS
+
+Hỗ trợ các nhóm người dùng:
+
+1. Guest.
+2. Registered Customer.
+3. Expecting Mother.
+4. Postpartum Mother.
+5. Family Member.
+6. Affiliate.
+7. Retailer.
+8. Pharmacy.
+9. Distributor.
+10. Sales Representative.
+11. Customer Service.
+12. Marketing Staff.
+13. Content Reviewer.
+14. Qualified Content Expert.
+15. Warehouse Staff.
+16. Finance Staff.
+17. Company Manager.
+18. Company Admin.
+19. Platform Super Admin.
+
+Mỗi nhóm có dashboard, menu, quyền truy cập và nghiệp vụ phù hợp.
+
+Một tài khoản có thể có nhiều vai trò được cấp phép.
+
+Không yêu cầu người dùng khai báo tình trạng thai kỳ để được mua hàng.
+
+08. FRONTEND SITEMAP
+
+Xây dựng đầy đủ các route:
+
+Public:
+
+* /
+* /about
+* /shop
+* /shop/category/[slug]
+* /product/[slug]
+* /collections
+* /combos
+* /promotions
+* /gift
+* /cart
+* /checkout
+* /order-success
+* /track-order
+* /stores
+* /contact
+* /faq
+* /search
+
+Mama Journey:
+
+* /journey
+* /journey/pre-pregnancy
+* /journey/pregnancy
+* /journey/postpartum
+* /journey/week/[week]
+* /journey/my-plan
+
+Mama Tools:
+
+* /tools
+* /tools/pregnancy-calculator
+* /tools/due-date
+* /tools/nutrition-diary
+* /tools/water-tracker
+* /tools/hospital-bag
+* /tools/appointment-reminder
+* /tools/mom-journal
+
+Mama Academy:
+
+* /academy
+* /academy/category/[slug]
+* /academy/article/[slug]
+* /academy/videos
+* /academy/experts
+* /academy/workshops
+
+Community:
+
+* /community
+* /community/groups
+* /community/group/[slug]
+* /community/post/[id]
+* /community/events
+
+AI:
+
+* /assistant
+
+Membership:
+
+* /rewards
+* /rewards/benefits
+* /rewards/redeem
+
+Partner:
+
+* /partner
+* /partner/register
+* /affiliate
+* /affiliate/dashboard
+* /affiliate/links
+* /affiliate/orders
+* /affiliate/commission
+* /affiliate/materials
+
+B2B:
+
+* /b2b
+* /b2b/register
+* /b2b/dashboard
+* /b2b/catalog
+* /b2b/orders
+* /b2b/reorder
+* /b2b/pricing
+* /b2b/promotions
+* /b2b/receivables
+* /b2b/documents
+* /b2b/support
+
+Account:
+
+* /login
+* /register
+* /account
+* /account/profile
+* /account/orders
+* /account/addresses
+* /account/favorites
+* /account/notifications
+* /account/privacy
+* /account/subscriptions
+
+Administration:
+
+* /admin
+* /admin/products
+* /admin/orders
+* /admin/customers
+* /admin/inventory
+* /admin/partners
+* /admin/affiliates
+* /admin/content
+* /admin/community
+* /admin/marketing
+* /admin/analytics
+* /admin/integrations
+* /admin/ai
+* /admin/users
+* /admin/permissions
+* /admin/settings
+* /admin/audit
+
+Legal:
+
+* /privacy
+* /terms
+* /shipping-policy
+* /return-policy
+* /payment-policy
+* /community-guidelines
+* /medical-disclaimer
+
+Tất cả route phải có giao diện hoàn chỉnh, trạng thái loading, empty state, error state và quyền truy cập phù hợp.
+
+09. HOMEPAGE – PREMIUM FRONTEND
+
+Xây dựng trang chủ gồm 18 section có thể bật/tắt và sắp xếp trong CMS:
+
+1. Announcement Bar.
+2. Header & Mega Menu.
+3. Hero Banner.
+4. Quick Access Utilities.
+5. Customer Journey Selector.
+6. Product Categories.
+7. Featured Products.
+8. Recommended Collections.
+9. Combo & Gift Sets.
+10. Mama Journey Introduction.
+11. Mama Tools.
+12. Mama AI Assistant.
+13. Mama Academy.
+14. Community & Events.
+15. Customer Rewards.
+16. Partner & B2B Invitation.
+17. Newsletter Subscription.
+18. Footer.
+
+Desktop Header:
+
+* Logo.
+* Trang chủ.
+* Sản phẩm.
+* Hành trình làm mẹ.
+* Kiến thức.
+* Tiện ích.
+* Đối tác.
+* Tìm kiếm.
+* Tài khoản.
+* Giỏ hàng.
+
+Mobile Bottom Navigation:
+
+* Trang chủ.
+* Cửa hàng.
+* Hành trình.
+* Kiến thức.
+* Cá nhân.
+
+Thiết kế banner linh hoạt cho desktop, tablet và mobile.
+
+Không sử dụng popup gây khó chịu hoặc ép người dùng đăng ký trước khi xem nội dung.
+
+10. MAMA SHOP – E-COMMERCE ENGINE
+
+Xây dựng hệ thống thương mại điện tử đầy đủ:
+
+* Product Master.
+* Product Variants.
+* Product Categories.
+* Product Collections.
+* SKU.
+* Barcode.
+* Product Gallery.
+* Product Information.
+* Ingredient Information.
+* Nutrition Facts.
+* Usage Instructions.
+* Storage Instructions.
+* Product Documentation.
+* Price Lists.
+* Promotions.
+* Voucher.
+* Product Bundles.
+* Gift Sets.
+* Shopping Cart.
+* Checkout.
+* Order Tracking.
+* Wishlist.
+* Recently Viewed.
+* Verified Purchase Reviews.
+* Return Requests.
+* Refund Requests.
+* Customer Support.
+
+Trang chi tiết sản phẩm phải có:
+
+* Hình ảnh chính thức.
+* Tên sản phẩm.
+* Quy cách.
+* Giá bán.
+* Giá khuyến mãi nếu hợp lệ.
+* Tình trạng hàng.
+* Thông tin thành phần.
+* Đối tượng sử dụng theo hồ sơ.
+* Hướng dẫn sử dụng.
+* Cảnh báo cần thiết.
+* Thông tin nhà sản xuất hoặc nhập khẩu.
+* Chính sách giao hàng.
+* Câu hỏi thường gặp.
+* Sản phẩm liên quan.
+
+Không tự tạo công dụng sản phẩm hoặc nội dung quảng cáo chưa được xác minh.
+
+11. CHECKOUT & PAYMENT
+
+Hỗ trợ:
+
+* Guest Checkout.
+* Registered Checkout.
+* Shipping Address.
+* Billing Information.
+* Invoice Request.
+* Delivery Options.
+* COD.
+* Bank Transfer.
+* VietQR.
+* Payment Gateway Adapter.
+* Voucher.
+* Loyalty Redemption.
+* Order Confirmation.
+
+Tích hợp thanh toán thật chỉ khi có thông tin cấu hình và tài khoản hợp lệ.
+
+Không hiển thị thanh toán thành công nếu chưa nhận xác nhận từ hệ thống thanh toán.
+
+Kiểm tra giá, voucher, tồn kho và tổng tiền ở backend.
+
+Sử dụng idempotency để tránh tạo đơn trùng.
+
+12. MAMA JOURNEY
+
+Xây dựng trải nghiệm cá nhân hóa theo từng giai đoạn:
+
+* Chuẩn bị mang thai.
+* Thai kỳ.
+* Sau sinh.
+
+Cho phép người dùng tự nguyện chọn giai đoạn phù hợp.
+
+Tính năng:
+
+* Journey Dashboard.
+* Weekly Educational Content.
+* Personal Checklist.
+* Appointment Reminders.
+* Personal Journal.
+* Nutrition Diary.
+* Water Intake Tracker.
+* Hospital Bag Checklist.
+* Family Sharing với sự đồng ý.
+* Saved Articles.
+* Optional Product Recommendations.
+
+Không bắt buộc cung cấp thông tin sức khỏe.
+
+Không biến thông tin thai kỳ thành công cụ quảng cáo nhắm mục tiêu nếu chưa có cơ sở pháp lý và sự đồng ý phù hợp.
+
+13. MAMA SMART TOOLS
+
+Xây dựng ít nhất 15 tiện ích:
+
+1. Công cụ tính tuần thai.
+2. Công cụ ước tính ngày dự sinh.
+3. Lịch thai kỳ tham khảo.
+4. Nhật ký của mẹ.
+5. Nhật ký ăn uống.
+6. Theo dõi lượng nước.
+7. Nhật ký giấc ngủ.
+8. Checklist chuẩn bị đi sinh.
+9. Checklist đồ dùng cho mẹ.
+10. Checklist đồ dùng cho bé.
+11. Nhắc lịch khám.
+12. Nhật ký câu hỏi dành cho bác sĩ.
+13. Công cụ lập ngân sách chuẩn bị sinh.
+14. Danh sách mua sắm gia đình.
+15. Công cụ tính chi phí sử dụng sản phẩm.
+
+Các công cụ liên quan sức khỏe phải sử dụng phương pháp tính được tài liệu hóa, có cảnh báo giới hạn và không tự đưa ra chẩn đoán.
+
+Không triển khai công cụ chấm điểm nguy cơ y khoa nếu chưa được chuyên gia thẩm định.
+
+14. MAMA AI ASSISTANT
+
+Xây dựng trợ lý AI với các chế độ:
+
+* Product Information.
+* Shopping Assistant.
+* Order Support.
+* Knowledge Search.
+* Customer Service.
+* Partner Support.
+* Human Escalation.
+
+Sử dụng RAG dựa trên:
+
+* Product Documentation.
+* Approved Product Master.
+* Approved FAQ.
+* Approved Academy Articles.
+* Shipping Policy.
+* Return Policy.
+* Partner Policy.
+
+AI phải:
+
+* Trả lời dựa trên nguồn được duyệt.
+* Hiển thị nguồn tham khảo khi phù hợp.
+* Nói rõ khi thiếu thông tin.
+* Không tự tạo thành phần, công dụng hoặc giá bán.
+* Không chẩn đoán bệnh.
+* Không kê đơn.
+* Không thay thế chuyên gia y tế.
+* Chuyển tiếp đến nhân viên hoặc chuyên gia khi cần.
+* Hướng dẫn tìm trợ giúp y tế khi người dùng mô tả tình huống khẩn cấp.
+
+Quản lý lịch sử hội thoại, giới hạn sử dụng, chi phí token và quyền truy cập.
+
+15. MAMA ACADEMY
+
+Xây dựng CMS nội dung chuyên nghiệp:
+
+* Article Management.
+* Category Management.
+* Tag Management.
+* Author Management.
+* Expert Profiles.
+* Video Library.
+* FAQ Library.
+* Workshop Management.
+* Event Registration.
+* Editorial Calendar.
+* SEO Metadata.
+* Structured Data.
+* Content Versioning.
+* Content Review.
+
+Quy trình:
+
+Draft → Editorial Review → Medical/Compliance Review khi cần → Approved → Scheduled → Published → Archived.
+
+Nội dung sức khỏe phải có nguồn, người duyệt và ngày cập nhật.
+
+Hỗ trợ tìm kiếm, lọc chủ đề, lưu bài yêu thích và chia sẻ.
+
+16. MAMA COMMUNITY
+
+Xây dựng cộng đồng có kiểm duyệt:
+
+* User Profiles.
+* Community Feed.
+* Groups.
+* Posts.
+* Comments.
+* Reactions.
+* Saved Posts.
+* Reporting.
+* Moderation.
+* Community Events.
+* Expert Q&A.
+* Privacy Settings.
+
+Không công khai thông tin thai kỳ hoặc sức khỏe mặc định.
+
+Cho phép sử dụng tên hiển thị thay cho tên thật.
+
+Có chức năng báo cáo nội dung sai lệch, quảng cáo trái phép, quấy rối và chia sẻ thông tin cá nhân.
+
+Không tạo bài viết hoặc tương tác giả nhằm làm cộng đồng có vẻ đông người.
+
+17. MAMA REWARDS
+
+Xây dựng Loyalty Engine:
+
+* Membership Levels.
+* Points Ledger.
+* Earn Rules.
+* Redeem Rules.
+* Reward Catalog.
+* Voucher.
+* Birthday Benefits.
+* Referral Rewards.
+* Point Expiration.
+* Transaction History.
+
+Membership Levels:
+
+* Mama Bronze.
+* Mama Silver.
+* Mama Gold.
+* Mama Platinum.
+
+Tất cả ngưỡng điểm và quyền lợi có thể cấu hình.
+
+Điểm thưởng chỉ được ghi nhận sau khi giao dịch đủ điều kiện.
+
+Hủy hoặc hoàn hàng phải xử lý điểm thưởng đối ứng.
+
+18. MAMA SUBSCRIPTION
+
+Hỗ trợ đặt mua định kỳ tự nguyện:
+
+* Subscription Plans.
+* Delivery Frequency.
+* Reminder Before Delivery.
+* Skip Delivery.
+* Pause Subscription.
+* Cancel Subscription.
+* Change Address.
+* Change Products.
+* Subscription History.
+
+Không tự động thu tiền khi chưa có sự đồng ý và phương thức thanh toán hợp lệ.
+
+Không gây khó khăn cho việc hủy đăng ký.
+
+19. MAMA AFFILIATE
+
+Xây dựng cổng cộng tác viên:
+
+* Affiliate Registration.
+* Identity Verification khi cần.
+* Approval Workflow.
+* Referral Link.
+* QR Code.
+* Campaign Link.
+* Attribution Tracking.
+* Order Tracking.
+* Commission Rules.
+* Commission Ledger.
+* Pending Commission.
+* Approved Commission.
+* Reversed Commission.
+* Payout Request.
+* Payout History.
+* Marketing Materials.
+* Training Library.
+
+Hoa hồng chỉ dựa trên giao dịch hợp lệ và chính sách được phê duyệt.
+
+Không trả thưởng dựa trên việc tuyển dụng cộng tác viên nhiều tầng.
+
+Có cơ chế chống gian lận, tự giới thiệu, đơn hàng giả và trùng attribution.
+
+20. MAMA B2B DISTRIBUTION
+
+Xây dựng cổng B2B cho:
+
+* Nhà thuốc.
+* Cửa hàng mẹ và bé.
+* Đại lý.
+* Nhà phân phối.
+* Đối tác bán lẻ.
+* Đối tác tổ chức.
+
+Tính năng:
+
+* B2B Onboarding.
+* Business Verification.
+* Approval Workflow.
+* Customer Group.
+* Wholesale Catalog.
+* Contract Pricing.
+* Tiered Pricing.
+* Minimum Order Quantity.
+* Bulk Order.
+* Quick Reorder.
+* Purchase History.
+* Credit Limit.
+* Receivables.
+* Payment History.
+* Trade Promotion.
+* POSM Library.
+* Sales Representative Assignment.
+* Support Ticket.
+* Contract Documents.
+
+Đồng bộ giá, hạn mức, đơn hàng và công nợ từ NEXO ERP khi API sẵn sàng.
+
+Không cho phép người dùng B2B xem dữ liệu thương mại của đối tác khác.
+
+21. MAMA GIFT STUDIO
+
+Xây dựng công cụ lựa chọn quà tặng:
+
+* Quà dành cho mẹ bầu.
+* Quà dành cho mẹ sau sinh.
+* Quà gia đình.
+* Gift Box.
+* Custom Gift Bundle.
+* Gift Message.
+* Delivery Date.
+* Corporate Gifts.
+
+Cho phép lựa chọn ngân sách, sản phẩm và bao bì có sẵn.
+
+Không tự đề xuất sản phẩm dựa trên bệnh lý hoặc tình trạng sức khỏe chưa được chuyên gia đánh giá.
+
+22. INVENTORY & EXPIRY INTELLIGENCE
+
+Tích hợp NEXO WMS.
+
+Hỗ trợ:
+
+* Product SKU Mapping.
+* Warehouse Mapping.
+* Stock Availability.
+* Batch/Lot.
+* Manufacturing Date.
+* Expiry Date.
+* FEFO Allocation.
+* Stock Reservation.
+* Inventory Synchronization.
+* Expiry Alert.
+* Sell-through Rate.
+* Inventory Aging.
+* Stock Coverage.
+* Stock Reconciliation.
+* Recall Management.
+
+Cảnh báo theo các ngưỡng hạn sử dụng có thể cấu hình.
+
+Không bán sản phẩm hết hạn, bị thu hồi hoặc không đủ điều kiện lưu hành.
+
+Các chương trình giải phóng hàng tồn phải được phê duyệt và công bố thông tin phù hợp.
+
+23. CUSTOMER 360 & CRM
+
+Tích hợp NEXO CRM.
+
+Quản lý:
+
+* Customer ID.
+* Contact Information.
+* Consent Records.
+* Order History.
+* Support History.
+* Membership.
+* Loyalty.
+* Customer Segmentation.
+* Lead Source.
+* Customer Lifecycle.
+* Purchase Frequency.
+* Customer Lifetime Value.
+* Repeat Purchase Rate.
+* Customer Satisfaction.
+
+Không đưa dữ liệu sức khỏe vào CRM Marketing mặc định.
+
+Tách biệt dữ liệu tiện ích cá nhân và dữ liệu thương mại.
+
+Hỗ trợ yêu cầu truy cập, chỉnh sửa và xóa dữ liệu theo chính sách áp dụng.
+
+24. MARKETING STUDIO
+
+Tận dụng NEXO Marketing, VinaOffice AI và Socivi.
+
+Xây dựng:
+
+* Marketing Campaigns.
+* Content Master Data.
+* Content Calendar.
+* AI Draft Generation.
+* Image Prompt Generator.
+* Video Script Generator.
+* Content Approval.
+* Social Publishing Adapter.
+* SEO Content Manager.
+* UTM Builder.
+* Campaign Tracking.
+* Ads Reporting.
+* Lead Management.
+* Landing Page Builder.
+* Email Campaign Adapter.
+* Zalo OA Adapter.
+* Customer Retention Workflow.
+* Abandoned Cart Workflow khi có sự đồng ý.
+* Repeat Purchase Reminder.
+
+Không tự động đăng nội dung sức khỏe chưa được kiểm duyệt.
+
+Không tự động tăng ngân sách quảng cáo hoặc thực hiện giao dịch tài chính khi chưa có quyền phê duyệt.
+
+25. NEXO ERP INTEGRATION
+
+Xây dựng Integration Service riêng biệt.
+
+Các nhóm tích hợp:
+
+* Authentication.
+* Company Context.
+* Product Master.
+* Price Lists.
+* Inventory.
+* Customers.
+* Sales Orders.
+* Order Status.
+* Delivery.
+* Invoices.
+* Payments.
+* Receivables.
+* Distributor Accounts.
+* Sales Representatives.
+* Trade Programs.
+* Commissions.
+* Campaigns.
+* Reporting.
+
+Sử dụng:
+
+* Secure API Gateway.
+* Server-to-server Authentication.
+* Webhook Signature Verification.
+* Idempotency Keys.
+* Retry Queue.
+* Dead Letter Queue.
+* Integration Logs.
+* Error Monitoring.
+* Sync Status.
+* Conflict Resolution.
+* Reconciliation.
+
+Mọi request phải xác định tenantId và companyId hợp lệ theo quyền backend.
+
+Không sử dụng tenantId hoặc companyId do frontend gửi lên làm căn cứ cấp quyền duy nhất.
+
+26. NEXO MULTI-COMPANY & WHITE LABEL
+
+Mama Care 360 phải tương thích kiến trúc NEXO ERP V3.0:
+
+Platform → Tenant → Group → Company → Brand → Branch → Warehouse.
+
+Cho phép cấu hình:
+
+* Company Information.
+* Brand Identity.
+* Logo.
+* Color Palette.
+* Domain.
+* Product Catalog.
+* Pricing.
+* Payment Configuration.
+* Shipping Configuration.
+* Policies.
+* Feature Flags.
+* AI Knowledge Base.
+* Customer Support.
+
+Không chia sẻ dữ liệu giao dịch giữa các tenant.
+
+Thiết kế Commerce Engine có thể tái sử dụng cho các thương hiệu khác như ROAR Coffee và các doanh nghiệp FMCG.
+
+Không hard-code toàn bộ hệ thống theo một thương hiệu.
+
+27. VINAOFFICE INTEGRATION
+
+Tận dụng VinaOffice tích hợp trong NEXO:
+
+* VinaDoc cho hợp đồng, SOP và tài liệu.
+* VinaSheet cho ngân sách, KPI và Master Data.
+* VinaSlide cho báo cáo quản trị.
+* AI OCR cho chứng từ.
+* Workflow cho phê duyệt.
+* Document Management.
+* Knowledge Base.
+* Meeting Notes.
+* Team Collaboration.
+
+Cho phép xuất hoặc đồng bộ báo cáo theo API thực tế được cấp quyền.
+
+Không phát triển lại Word, Excel, PowerPoint hoặc hệ thống văn phòng độc lập.
+
+28. SOCIVI & AUTOMATION INTEGRATION
+
+Xây dựng adapter tích hợp Socivi:
+
+* Content Calendar.
+* Approved Content.
+* Social Account Mapping.
+* Publishing Schedule.
+* Publishing Status.
+* Media Assets.
+* Campaign Tracking.
+* Performance Reports.
+
+Nếu API Socivi chưa sẵn sàng, sử dụng Export Package hoặc adapter interface có trạng thái Not Connected.
+
+n8n chỉ dùng cho các workflow kết nối bên ngoài chưa được NEXO hoặc Socivi hỗ trợ.
+
+Không giả lập trạng thái đăng bài thành công.
+
+29. ADMINISTRATION PORTAL
+
+Xây dựng Admin Portal chuyên nghiệp với sidebar riêng.
+
+Menu:
+
+* Executive Overview.
+* Commerce.
+* Products.
+* Orders.
+* Customers.
+* Inventory.
+* B2B.
+* Affiliates.
+* Rewards.
+* Subscriptions.
+* Content.
+* Community.
+* Marketing.
+* AI Assistant.
+* Analytics.
+* Integrations.
+* User Management.
+* Permissions.
+* Settings.
+* Audit Logs.
+
+Hỗ trợ bảng dữ liệu:
+
+* Search.
+* Filter.
+* Sort.
+* Pagination.
+* Column Visibility.
+* Bulk Actions.
+* Import.
+* Export.
+* Detail Drawer.
+* Status History.
+
+Các chức năng nhạy cảm phải có quyền truy cập và xác nhận phù hợp.
+
+30. CEO BUSINESS COCKPIT
+
+Xây dựng dashboard điều hành gồm:
+
+* Revenue.
+* Net Sales.
+* Gross Profit.
+* Contribution Profit.
+* Marketing Expenses.
+* Marketing ROI.
+* ROAS.
+* CAC.
+* CPA.
+* Average Order Value.
+* Conversion Rate.
+* Repeat Purchase Rate.
+* Customer Lifetime Value.
+* B2B Active Accounts.
+* Affiliate Performance.
+* Inventory Value.
+* Inventory Aging.
+* Near-expiry Inventory.
+* Sell-through.
+* Receivables.
+* Cash Collection.
+* Budget vs Actual.
+
+Cho phép lọc theo:
+
+* Date Range.
+* Company.
+* Brand.
+* SKU.
+* Sales Channel.
+* Customer Group.
+* Campaign.
+* Warehouse.
+* Distributor.
+
+Phân biệt rõ dữ liệu kế hoạch, dữ liệu demo và dữ liệu thực tế.
+
+Không tạo số liệu doanh thu giả rồi hiển thị như kết quả kinh doanh thật.
+
+31. BUSINESS PLAN & MASTER DATA
+
+Bổ sung chức năng quản lý kế hoạch kinh doanh 6 tháng.
+
+Seed một kịch bản kế hoạch có thể chỉnh sửa:
+
+* Target Revenue: 5.050.000.000 VND.
+* Proposed Marketing Budget: 759.000.000 VND.
+* Expected Contribution Before Marketing: 1.302.250.000 VND.
+* Expected Contribution After Marketing: 543.250.000 VND.
+* Expected Marketing ROI: khoảng 71,57%.
+
+Các giá trị trên là giả định kế hoạch, không phải doanh thu hoặc lợi nhuận thực tế.
+
+Monthly Revenue Targets:
+
+* Month 1: 404.000.000 VND.
+* Month 2: 757.500.000 VND.
+* Month 3: 1.010.000.000 VND.
+* Month 4: 1.111.000.000 VND.
+* Month 5: 1.010.000.000 VND.
+* Month 6: 757.500.000 VND.
+
+Tạo Budget Planner, Sales Planner, KPI Planner, Scenario Analysis và Budget vs Actual.
+
+Hỗ trợ import workbook Master Data chính thức sau này.
+
+Không tự tạo giá vốn, tồn kho, giá bán hoặc hạn sử dụng thực tế của sản phẩm.
+
+32. DATABASE DESIGN
+
+Thiết kế schema và migration cho các nhóm dữ liệu:
+
+* tenants
+* companies
+* brands
+* users
+* user_roles
+* permissions
+* customer_profiles
+* consent_records
+* products
+* product_variants
+* product_categories
+* product_documents
+* product_batches
+* price_lists
+* carts
+* cart_items
+* orders
+* order_items
+* payments
+* shipments
+* returns
+* promotions
+* vouchers
+* loyalty_accounts
+* loyalty_transactions
+* subscriptions
+* affiliate_profiles
+* referral_links
+* commissions
+* payout_requests
+* b2b_accounts
+* b2b_contracts
+* articles
+* article_versions
+* content_reviews
+* journey_profiles
+* personal_journals
+* personal_reminders
+* community_groups
+* community_posts
+* community_comments
+* moderation_reports
+* ai_conversations
+* knowledge_documents
+* marketing_campaigns
+* content_calendar
+* business_plans
+* budget_items
+* kpi_targets
+* integration_connections
+* integration_events
+* sync_jobs
+* audit_logs
+* feature_flags
+
+Phân biệt bảng nguồn dữ liệu chính và bảng cache/projection đồng bộ từ NEXO.
+
+Áp dụng khóa ngoại, unique constraints, indexes, transaction, versioning và tenant isolation.
+
+Dữ liệu sức khỏe hoặc nhật ký cá nhân phải được bảo vệ riêng và chỉ thu thập khi cần thiết.
+
+33. SECURITY & PRIVACY
+
+Bắt buộc:
+
+* Secure Authentication.
+* Server-side Authorization.
+* Role-based Access Control.
+* Tenant Isolation.
+* Company Isolation.
+* Row-level Security khi phù hợp.
+* Secure Session.
+* CSRF Protection khi áp dụng.
+* XSS Protection.
+* Input Validation.
+* Rate Limiting.
+* Encryption in Transit.
+* Encryption at Rest cho dữ liệu nhạy cảm.
+* Audit Logs.
+* Consent Management.
+* Data Retention Policy.
+* Data Export.
+* Account Deletion Request.
+* Backup & Restore.
+* Secret Management.
+
+Không lưu dữ liệu nghiệp vụ quan trọng trên filesystem tạm của Vercel.
+
+Không sử dụng localStorage để lưu dữ liệu sức khỏe nhạy cảm hoặc secret.
+
+Không cho phép AI truy cập dữ liệu ngoài phạm vi quyền người dùng.
+
+Không chia sẻ dữ liệu cá nhân với nền tảng quảng cáo mặc định.
+
+34. REGULATORY & CONTENT COMPLIANCE
+
+Thiết kế quy trình kiểm duyệt phù hợp với pháp luật Việt Nam và thị trường hoạt động.
+
+Kiểm tra yêu cầu áp dụng đối với:
+
+* Thương mại điện tử.
+* Bảo vệ dữ liệu cá nhân.
+* Quảng cáo thực phẩm.
+* Công bố sản phẩm.
+* Bảo vệ người tiêu dùng.
+* Hóa đơn và thuế.
+* Chính sách đổi trả.
+* Khuyến mãi.
+* Tiếp thị liên kết.
+* Sản phẩm dinh dưỡng dành cho mẹ và trẻ nhỏ.
+
+Không tự nhận sản phẩm có tác dụng phòng bệnh hoặc chữa bệnh.
+
+Không triển khai quảng cáo, khuyến mãi hoặc tiếp thị đối với nhóm sản phẩm bị hạn chế nếu chưa xác minh điều kiện pháp lý.
+
+Tạo Compliance Checklist để chuyên gia và người phụ trách pháp lý phê duyệt trước production.
+
+35. SEO & PERFORMANCE
+
+Triển khai:
+
+* Server-side Rendering hoặc pre-render phù hợp.
+* Metadata.
+* Canonical URL.
+* Open Graph.
+* Social Sharing.
+* XML Sitemap.
+* Robots.txt.
+* Product Structured Data.
+* Article Structured Data.
+* Breadcrumb.
+* Organization Structured Data.
+* Image Optimization.
+* Lazy Loading.
+* Code Splitting.
+* CDN Caching.
+* Responsive Images.
+* Internal Linking.
+* SEO-friendly URLs.
+
+Không tạo review hoặc rating giả trong structured data.
+
+Mục tiêu Lighthouse trên các trang public chính:
+
+* Performance: 90+ khi điều kiện kiểm thử phù hợp.
+* Accessibility: 95+.
+* Best Practices: 95+.
+* SEO: 95+.
+
+Báo cáo điểm đo thực tế, không tự tuyên bố đạt mục tiêu khi chưa chạy kiểm thử.
+
+36. PWA & MOBILE EXPERIENCE
+
+Xây dựng:
+
+* Installable PWA.
+* Web App Manifest.
+* App Icons.
+* Splash Screen.
+* Mobile Bottom Navigation.
+* Offline Fallback.
+* Safe Area Support.
+* Responsive Layout.
+* Touch-friendly Controls.
+* Push Notification Adapter.
+
+Chỉ gửi thông báo khi người dùng đồng ý.
+
+Không cache dữ liệu nhạy cảm hoặc trang tài khoản theo cách có thể làm rò rỉ dữ liệu trên thiết bị dùng chung.
+
+37. DEMO MODE & PRODUCTION MODE
+
+Xây dựng ba môi trường:
+
+1. Demo.
+2. Staging.
+3. Production.
+
+Demo Mode:
+
+* Có dữ liệu minh họa rõ ràng.
+* Có thể trải nghiệm các luồng chức năng.
+* Không thu tiền thật.
+* Không gửi thông báo thật.
+* Không tạo đơn hàng thật trong ERP.
+* Không đăng bài lên mạng xã hội thật.
+
+Staging Mode:
+
+* Sử dụng database và tài khoản kiểm thử riêng.
+* Kiểm thử tích hợp API.
+* Kiểm thử nghiệp vụ.
+* Kiểm thử bảo mật.
+
+Production Mode:
+
+* Chỉ bật sau khi hoàn thành UAT.
+* Có thông tin sản phẩm đã xác minh.
+* Có tài khoản dịch vụ hợp lệ.
+* Có chính sách pháp lý.
+* Có cơ chế backup và monitoring.
+
+Nếu chưa có API hoặc credentials, xây dựng adapter interface và demo provider riêng.
+
+Hiển thị rõ trạng thái Not Connected, Demo hoặc Pending Configuration.
+
+Không để mock data được sử dụng như dữ liệu thật trong production.
+
+38. FEATURE FLAGS
+
+Cho phép bật/tắt từng chức năng:
+
+* Commerce.
+* B2B.
+* Affiliate.
+* Loyalty.
+* Subscription.
+* Community.
+* Mama Journey.
+* Mama Tools.
+* AI Assistant.
+* NEXO Integration.
+* VinaOffice Integration.
+* Socivi Integration.
+* Online Payment.
+* Shipping Integration.
+* Notifications.
+* Marketing Automation.
+
+Có thể triển khai Web App trước trên Vercel với các tính năng chưa đủ điều kiện được tắt hoặc chạy demo.
+
+Không để việc thiếu một API bên ngoài làm toàn bộ ứng dụng không thể build.
+
+39. IMPLEMENTATION ROADMAP
+
+Triển khai theo thứ tự ưu tiên nhưng trong cùng một dự án.
+
+PHASE A – FOUNDATION & FRONTEND
+
+* Project Architecture.
+* Design System.
+* Homepage.
+* Public Pages.
+* Shop.
+* Product Detail.
+* CMS.
+* Responsive.
+* PWA.
+
+PHASE B – COMMERCE & ACCOUNT
+
+* Authentication.
+* Customer Account.
+* Cart.
+* Checkout.
+* Orders.
+* Promotions.
+* Rewards.
+* Admin Commerce.
+
+PHASE C – B2B & AFFILIATE
+
+* Partner Onboarding.
+* B2B Portal.
+* Affiliate Portal.
+* Commission.
+* Trade Promotion.
+* Partner Dashboard.
+
+PHASE D – CUSTOMER EXPERIENCE
+
+* Mama Journey.
+* Mama Tools.
+* Mama Academy.
+* Mama AI.
+* Community.
+* Gift Studio.
+
+PHASE E – BUSINESS INTEGRATION
+
+* NEXO ERP.
+* VinaOffice.
+* Socivi.
+* n8n.
+* Inventory.
+* CRM.
+* Reporting.
+
+PHASE F – BUSINESS INTELLIGENCE
+
+* Executive Dashboard.
+* Budget Planner.
+* Sales Planner.
+* Marketing Analytics.
+* KPI.
+* Scenario Analysis.
+
+PHASE G – QUALITY & DEPLOYMENT
+
+* Security Review.
+* Unit Tests.
+* Integration Tests.
+* End-to-end Tests.
+* Accessibility.
+* Performance.
+* Documentation.
+* Vercel Preview Deployment.
+
+Sau mỗi phase phải chạy build, type checking và regression tests.
+
+Không chờ hoàn thành tất cả phase mới tạo bản preview có thể trải nghiệm.
+
+40. TESTING & ACCEPTANCE CRITERIA
+
+Kiểm thử tối thiểu:
+
+* Homepage hoạt động trên mobile và desktop.
+* Tất cả route hợp lệ.
+* Navigation không có dead link.
+* Đăng ký và đăng nhập hoạt động.
+* Quyền người dùng đúng vai trò.
+* Không truy cập xuyên tenant.
+* Tìm kiếm sản phẩm.
+* Thêm sản phẩm vào giỏ hàng.
+* Kiểm tra giá tại backend.
+* Checkout demo.
+* Tạo và theo dõi đơn hàng.
+* Hủy và hoàn hàng.
+* Tích điểm đúng điều kiện.
+* Đảo điểm khi hoàn hàng.
+* Đăng ký đại lý.
+* Phê duyệt đại lý.
+* Đặt hàng B2B.
+* Theo dõi hoa hồng.
+* Chống ghi nhận hoa hồng trùng.
+* Đồng bộ API có retry.
+* Không tạo đơn trùng.
+* Không bán hàng hết hạn.
+* CMS phê duyệt nội dung.
+* AI không bịa thông tin sản phẩm.
+* AI không truy cập dữ liệu trái phép.
+* Quyền riêng tư của Mama Journey.
+* Community Moderation.
+* PWA Installation.
+* Vercel Build.
+* Error Handling.
+* Backup & Restore.
+
+Không đánh dấu Passed nếu chưa thực hiện kiểm thử.
+
+41. REQUIRED DELIVERABLES
+
+Cung cấp:
+
+1. Full working source code.
+2. Complete responsive frontend.
+3. Admin Portal.
+4. B2B Portal.
+5. Affiliate Portal.
+6. Customer Portal.
+7. Database Schema.
+8. Migration Files.
+9. Demo Seed Data.
+10. API Documentation.
+11. Integration Adapter.
+12. Design System.
+13. Component Library.
+14. Environment Configuration Example.
+15. Deployment Configuration.
+16. README.md.
+17. ARCHITECTURE.md.
+18. SECURITY.md.
+19. INTEGRATION.md.
+20. MASTER_DATA.md.
+21. IMPLEMENTATION_STATUS.md.
+22. TEST_REPORT.md.
+23. PRODUCTION_CHECKLIST.md.
+24. CHANGELOG.md.
+
+42. FINAL EXECUTION COMMAND
+
+Bắt đầu xây dựng ứng dụng ngay.
+
+Không chỉ trả về bản phân tích, sơ đồ, kế hoạch hoặc mockup.
+
+Ưu tiên tạo Frontend hoàn chỉnh, có thể trải nghiệm ngay trong môi trường Preview.
+
+Tạo toàn bộ navigation và route theo sitemap.
+
+Sau đó triển khai backend, database, nghiệp vụ, dashboard và adapter tích hợp theo từng phase.
+
+Sử dụng demo provider có ghi nhãn rõ ràng khi chưa có thông tin kết nối thực tế.
+
+Không yêu cầu cung cấp tất cả API key trước khi xây dựng Frontend.
+
+Không tạo button giả, form giả hoặc báo cáo thành công giả.
+
+Nếu chưa thể triển khai một chức năng, hiển thị trạng thái Pending Configuration và ghi rõ trong IMPLEMENTATION_STATUS.md.
+
+Không tự ý chỉnh sửa repository NEXO ERP hoặc Socivi khi chưa được cấp quyền.
+
+Không deploy production khi chưa được chủ dự án phê duyệt.
+
+Mục tiêu cuối cùng:
+
+Xây dựng MAMA CARE 360 thành một nền tảng Maternal Wellness & Commerce hiện đại, có khả năng thương mại hóa, kết nối NEXO ERP – VinaOffice – Socivi, hỗ trợ tăng trưởng doanh thu, giảm chi phí vận hành và có thể mở rộng thành White-label Commerce Platform cho nhiều doanh nghiệp.
+
+START IMPLEMENTATION NOW.
