@@ -327,6 +327,9 @@ export const AdminPortal: React.FC<{ subRoute: string }> = ({ subRoute }) => {
             );
           })}
         </nav>
+        <div className="hidden lg:block mt-auto pt-4 border-t border-[#E3DBD0] dark:border-[#2C3932] text-[11px] text-[#786F65] dark:text-[#A9A39A]">
+          Powered by <span className="font-semibold text-[#426D58] dark:text-[#98BBA9]">NEXO ONE</span>
+        </div>
       </aside>
 
       {/* Main Content */}

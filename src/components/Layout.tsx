@@ -369,7 +369,17 @@ export const AppLayout: React.FC<{ children: React.ReactNode }> = ({ children })
         <div className="border-t border-[#E3DBD0] dark:border-[#2C3932]">
           <div className="max-w-[1280px] mx-auto px-4 md:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#786F65] dark:text-[#A9A39A]">
             <span>© 2026 {brandSettings.companyName}. Phiên bản V1.0.0.</span>
-            <span>NEXO ERP · VinaOffice AI · Socivi Ready</span>
+            <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+              <button
+                type="button"
+                onClick={() => navigate('/about')}
+                className="mc-underline-link font-medium text-[#26382E] dark:text-[#F1ECE4]"
+              >
+                Powered by <span className="font-semibold text-[#426D58] dark:text-[#98BBA9]">NEXO ONE</span>
+              </button>
+              <span aria-hidden="true">·</span>
+              <span>NEXO ERP · VinaOffice AI · Socivi Ready</span>
+            </div>
           </div>
         </div>
       </footer>

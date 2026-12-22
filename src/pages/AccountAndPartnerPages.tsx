@@ -571,7 +571,7 @@ export const InfoAndLegalPage: React.FC<{ pageKey: string }> = ({ pageKey }) => 
       title: `Về ${brandSettings.brandName}`,
       paragraphs: [
         `${brandSettings.companyName} xây dựng ${brandSettings.brandName} với sứ mệnh "${brandSettings.taglineVi}" — kết hợp trải nghiệm mua sắm, tiện ích chăm sóc cá nhân, kiến thức được kiểm duyệt và hệ sinh thái tăng trưởng đối tác.`,
-        'Nền tảng kết nối sẵn kiến trúc NEXO ERP (nghiệp vụ trung tâm), VinaOffice AI (văn phòng số tích hợp trong NEXO) và Socivi (truyền thông đa kênh).',
+        'Dự án được vận hành trên nền tảng Powered by NEXO ONE, kết nối sẵn kiến trúc NEXO ERP (nghiệp vụ trung tâm), VinaOffice AI (văn phòng số tích hợp trong NEXO) và Socivi (truyền thông đa kênh).',
       ],
     },
     stores: {

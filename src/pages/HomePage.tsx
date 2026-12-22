@@ -77,7 +77,7 @@ export const HomePage: React.FC = () => {
                     transition={{ duration: 0.48, ease: EASE_OUT_EXPO }}
                     className="text-xs font-medium text-[#426D58] dark:text-[#98BBA9] tracking-wide mb-3"
                   >
-                    {brandSettings.companyName} · {brandSettings.environment === 'demo' ? 'Chế độ Demo V1.0' : 'V1.0'}
+                    {brandSettings.companyName} · Powered by NEXO ONE
                   </motion.p>
                   <motion.h1
                     initial={{ opacity: 0, y: 20 }}
@@ -186,6 +186,7 @@ export const HomePage: React.FC = () => {
               items={
                 lang === 'vi'
                   ? [
+                      'Powered by NEXO ONE',
                       'Đồng hành cùng mẹ qua từng giai đoạn',
                       'Tách biệt dữ liệu sức khỏe khỏi quảng cáo',
                       'Kiến thức Mama Academy có kiểm duyệt',
@@ -194,6 +195,7 @@ export const HomePage: React.FC = () => {
                       'Xác thực giá và tồn kho trực tiếp từ máy chủ',
                     ]
                   : [
+                      'Powered by NEXO ONE',
                       'Supporting mothers across every stage',
                       'Health records strictly separated from marketing',
                       'Editorial articles reviewed before publishing',
