@@ -4,6 +4,7 @@ import { useApp } from '../context/AppContext';
 import { COMMUNITY_GROUPS } from '../data/seedData';
 import { SafeImage } from '../components/SafeImage';
 import type { CommunityPost } from '../types/domain';
+import { parseJsonSafe, readApiResponse } from '../lib/api';
 
 export const AcademyPage: React.FC<{ categorySlug?: string; section?: 'videos' | 'experts' | 'workshops' }> = ({
   categorySlug,
@@ -134,8 +135,8 @@ export const CommunityPage: React.FC<{ groupSlug?: string }> = ({ groupSlug }) =
   const loadPosts = () => {
     setLoading(true);
     fetch('/api/community')
-      .then((r) => r.json())
-      .then((d) => setPosts(d.items || []))
+      .then((r) => (r.ok ? parseJsonSafe<{ items?: CommunityPost[] }>(r) : null))
+      .then((d) => setPosts(d?.items || []))
       .catch(() => null)
       .finally(() => setLoading(false));
   };
@@ -154,8 +155,7 @@ export const CommunityPage: React.FC<{ groupSlug?: string }> = ({ groupSlug }) =
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ groupSlug: targetGroup, authorAlias: alias, title, body }),
       });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'Không thể đăng bài');
+      const data = await readApiResponse<{ post: CommunityPost }>(res, 'Không thể đăng bài');
       setPosts((prev) => [data.post, ...prev]);
       setTitle('');
       setBody('');
@@ -268,8 +268,7 @@ export const AssistantPage: React.FC = () => {
           history: messages.slice(-6).map((m) => ({ role: m.role, text: m.text })),
         }),
       });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'Lỗi phản hồi AI');
+      const data = await readApiResponse<{ reply: string; sources?: string[] }>(res, 'Lỗi phản hồi AI');
       setMessages((prev) => [...prev, { role: 'assistant', text: data.reply, sources: data.sources }]);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Chưa thể kết nối trợ lý AI');

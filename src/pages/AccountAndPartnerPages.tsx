@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Award, Building2, CheckCircle2, Copy, Handshake, LogOut, Shield } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { formatVnd } from '../lib/format';
+import { readApiResponse } from '../lib/api';
 
 export const RewardsPage: React.FC<{ tab?: 'overview' | 'benefits' | 'redeem' }> = ({ tab = 'overview' }) => {
   const { user, navigate, signInWithGoogle, googleAuthBusy } = useApp();
@@ -110,8 +111,7 @@ export const AuthPage: React.FC<{ mode: 'login' | 'register' }> = ({ mode }) => 
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(body),
       });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'Chưa thể xác thực');
+      const data = await readApiResponse<any>(res, 'Chưa thể xác thực');
       setSession(data.token, data.user);
       notify(mode === 'register' ? 'Đăng ký thành công (phiên Demo)' : 'Đăng nhập thành công', 'success');
       navigate('/account');
@@ -375,8 +375,7 @@ export const AffiliatePage: React.FC<{ tab?: string }> = ({ tab }) => {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name, email, channel }),
       });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'Lỗi gửi hồ sơ');
+      const data = await readApiResponse<{ affiliate: { code: string } }>(res, 'Lỗi gửi hồ sơ');
       setSubmittedCode(data.affiliate.code);
       notify('Đã gửi hồ sơ cộng tác viên chờ duyệt.', 'success');
     } catch (err) {
@@ -467,8 +466,7 @@ export const B2BPage: React.FC<{ tab?: string }> = ({ tab }) => {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ businessName, accountType, taxCode, contactName, phone }),
       });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'Chưa thể gửi đăng ký B2B');
+      const data = await readApiResponse<any>(res, 'Chưa thể gửi đăng ký B2B');
       setApplied(true);
       notify('Đã gửi hồ sơ đăng ký đại lý / B2B chờ xác minh.', 'success');
     } catch (err) {
@@ -641,12 +639,12 @@ export const InfoAndLegalPage: React.FC<{ pageKey: string }> = ({ pageKey }) => 
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name, email, message }),
       });
-      const data = await res.json();
-      if (res.ok) {
+      try {
+        const data = await readApiResponse<{ message: string }>(res, 'Chưa gửi được tin nhắn');
         notify(data.message, 'success');
         setName(''); setEmail(''); setMessage('');
-      } else {
-        notify(data.error || 'Chưa gửi được tin nhắn', 'error');
+      } catch (err) {
+        notify(err instanceof Error ? err.message : 'Chưa gửi được tin nhắn', 'error');
       }
     };
     return (

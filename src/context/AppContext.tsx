@@ -22,6 +22,7 @@ import {
   updateMemberMarketingConsent,
   upsertGoogleMemberProfile,
 } from '../lib/firebase';
+import { parseJsonSafe } from '../lib/api';
 
 export interface CartItem {
   productId: string;
@@ -221,9 +222,9 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     // Load backend bootstrap & catalog safely with static Demo fallback
     Promise.all([
-      fetch('/api/bootstrap').then((r) => (r.ok ? r.json() : null)),
-      fetch('/api/products').then((r) => (r.ok ? r.json() : null)),
-      fetch('/api/articles').then((r) => (r.ok ? r.json() : null)),
+      fetch('/api/bootstrap').then((r) => (r.ok ? parseJsonSafe<any>(r) : null)),
+      fetch('/api/products').then((r) => (r.ok ? parseJsonSafe<any>(r) : null)),
+      fetch('/api/articles').then((r) => (r.ok ? parseJsonSafe<any>(r) : null)),
     ])
       .then(([boot, prod, art]) => {
         if (boot) {

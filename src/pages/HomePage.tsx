@@ -22,6 +22,7 @@ import {
 } from '../data/seedData';
 import { ProductCard } from '../components/ProductCard';
 import { SafeImage } from '../components/SafeImage';
+import { readApiResponse } from '../lib/api';
 import {
   AnimatedCounter,
   EASE_OUT_EXPO,
@@ -52,8 +53,7 @@ export const HomePage: React.FC = () => {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email }),
       });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'Chưa thể đăng ký');
+      const data = await readApiResponse<{ message: string }>(res, 'Chưa thể đăng ký');
       notify(data.message, 'success');
       setEmail('');
     } catch (err) {

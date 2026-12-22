@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { parseJsonSafe, readApiResponse } from '../lib/api';
 import {
   Bar,
   BarChart,
@@ -124,8 +125,8 @@ export const AdminPortal: React.FC<{ subRoute: string }> = ({ subRoute }) => {
       const res = await fetch('/api/admin/overview', {
         headers: { Authorization: `Bearer ${activeToken}` },
       });
-      if (!res.ok) throw new Error('Không có quyền truy cập Admin');
-      setData(await res.json());
+      const json = await readApiResponse<any>(res, 'Không có quyền truy cập Admin');
+      setData(json);
     } catch (err) {
       notify(err instanceof Error ? err.message : 'Lỗi tải Admin', 'error');
     } finally {
@@ -148,8 +149,7 @@ export const AdminPortal: React.FC<{ subRoute: string }> = ({ subRoute }) => {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ passcode }),
       });
-      const json = await res.json();
-      if (!res.ok) throw new Error(json.error || 'Xác thực thất bại');
+      const json = await readApiResponse<any>(res, 'Xác thực thất bại');
       setAdminClaimed(true);
       setSession(json.token, json.user);
       setPasscode('');
@@ -222,8 +222,8 @@ export const AdminPortal: React.FC<{ subRoute: string }> = ({ subRoute }) => {
       body: JSON.stringify({ featureFlags: next }),
     });
     if (res.ok) {
-      const json = await res.json();
-      setFeatureFlags(json.featureFlags);
+      const json = await parseJsonSafe<any>(res);
+      if (json?.featureFlags) setFeatureFlags(json.featureFlags);
       notify(`Đã cập nhật feature flag: ${key}`, 'success');
     }
   };
@@ -243,7 +243,8 @@ export const AdminPortal: React.FC<{ subRoute: string }> = ({ subRoute }) => {
       headers: { Authorization: `Bearer ${token}` },
     });
     if (!res.ok) return;
-    const json = await res.json();
+    const json = await parseJsonSafe<any>(res);
+    if (!json) return;
     const blob = new Blob([JSON.stringify(json, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');

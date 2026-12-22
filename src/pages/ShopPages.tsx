@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { parseJsonSafe, readApiResponse } from '../lib/api';
 import {
   AlertCircle,
   CheckCircle2,
@@ -616,7 +617,7 @@ export const CheckoutPage: React.FC = () => {
         channel: 'D2C',
       }),
     })
-      .then((r) => (r.ok ? r.json() : null))
+      .then((r) => (r.ok ? parseJsonSafe<any>(r) : null))
       .then((d) => d && setQuote(d))
       .catch(() => null);
   }, [cart, voucherCode, deliveryOption]);
@@ -653,8 +654,7 @@ export const CheckoutPage: React.FC = () => {
           channel: 'D2C',
         }),
       });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'Chưa thể tạo đơn hàng');
+      const data = await readApiResponse<{ order: OrderRecord }>(res, 'Chưa thể tạo đơn hàng');
       setLastOrder(data.order);
       clearCart();
       notify('Đã tạo đơn hàng Demo (không thu tiền thật)', 'success');
@@ -817,8 +817,7 @@ export const TrackOrderPage: React.FC = () => {
     setError('');
     try {
       const res = await fetch(`/api/orders/track/${encodeURIComponent(code.trim())}`);
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'Không tìm thấy đơn');
+      const data = await readApiResponse<{ order: Partial<OrderRecord> }>(res, 'Không tìm thấy đơn');
       setResult(data.order);
     } catch (err) {
       setResult(null);

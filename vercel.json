@@ -4,6 +4,7 @@
   "outputDirectory": "dist",
   "installCommand": "npm install",
   "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api/index" },
     { "source": "/((?!api/|assets/|src/assets/|icon\\.svg|robots\\.txt|sitemap\\.xml|manifest\\.webmanifest|sw\\.js|pwa-.*\\.png|apple-touch-icon\\.png).*)", "destination": "/index.html" }
   ],
   "headers": [
